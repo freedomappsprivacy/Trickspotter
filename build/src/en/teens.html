@@ -1,0 +1,175 @@
+TITLE: Real Talk (ages 13+) - {{BRAND}}
+DESC: No-nonsense online safety for teens: sextortion, deepfakes, manipulation, privacy, scams and what to do when things go wrong.
+BODY: teen
+FOOTER: Free, no ads, no tracking. Made by volunteers. <a href="about.html">About this site</a>
+---
+<main id="main">
+  <section id="mapwrap">
+    <span class="tag">Real Talk · ages 13+</span>
+    <h1>Online, but <span class="hl">not naive</span>.</h1>
+    <p class="lead">No lectures, no "just get off your phone". You're going to be online, so here's how the manipulation actually works, how to protect yourself and your friends, and exactly what to do if something goes wrong. 10 topics, each with real situations to practice.</p>
+    <div class="card" style="margin:16px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>Progress</strong><span id="count" class="muted"></span></div>
+      <div class="progressbar"><span id="bar"></span></div>
+      <div class="badges" id="badges"></div>
+      <p class="muted" style="margin:0;font-size:.85rem">Saved only on this device. <button class="btn alt small" id="reset">Reset</button></p>
+    </div>
+    <div class="grid" id="map"></div>
+  </section>
+
+  <section id="level" class="hidden"></section>
+
+  <section id="cert" class="hidden">
+    <div class="card center">
+      <h2 style="margin-top:0">&#x2705; All 10 topics done</h2>
+      <p>You now know more about online manipulation than most adults. Two things to do with that: check your own privacy settings today, and be the friend people can come to when something goes wrong.</p>
+      <button class="btn" id="printcert">Print a summary</button>
+    </div>
+  </section>
+
+  <section class="helpstrip">
+    <h2 style="margin-top:0">In a bad spot right now?</h2>
+    <p>Someone threatening you, a picture got out, or it all feels like too much? You're not the first and you're not alone. <strong>Don't pay, don't send more, tell someone.</strong> <a href="help.html">Get help now</a>.</p>
+  </section>
+</main>
+---
+<script>
+"use strict";
+window.TRACK = { id:"teens", word:t("topic"), levels:[
+{ id:"manip", icon:"\u{1F3AD}", title:"How manipulation works", blurb:"Grooming isn't what you think it looks like.",
+  intro:`<p>Forget the image of a creepy stranger. People who exploit teens online are often good at seeming normal: a cute account your age, a friendly older gamer, someone who "gets you", sometimes even someone from your own school or wider circle. It can also be another teenager.</p><p>The pattern matters more than the person. It usually moves in steps, each one only a little further than the last, so nothing feels like a big jump.</p>`,
+  points:["<strong>Fast closeness:</strong> constant attention, compliments, \"I've never connected with someone like this\".","<strong>Us vs them:</strong> \"your friends/parents don't get you like I do\".","<strong>Secrecy:</strong> keeping the relationship hidden, deleting chats.","<strong>Moving platforms:</strong> from a public game or app to private, disappearing or encrypted chats.","<strong>Testing limits:</strong> sexual jokes, \"truth or dare\", small requests that slowly grow.","<strong>Guilt and threats</strong> when you pull back."],
+  pointsTitle:"The pattern",
+  rule:"Notice the pattern, not just the person. Secrecy plus pressure equals walk away and talk to someone.",
+  power:[["Gut check","Would you be fine with a trusted adult reading this chat? If not, ask yourself why they're making it feel that way."],["Slow it down","Pressure to decide fast is a tactic. A good person can wait."],["Second opinion","Show the chat to a friend or adult. Manipulation is easier to see from the outside."]],
+  scenarios:[
+   {q:"You've been talking to someone for two weeks. They're 16, funny, and really into you.", chat:[{who:"Leo",t:"honestly ur the only one i can talk to. ur friends sound kinda fake tbh. lets keep us private, ppl would just ruin it"}], choices:[
+     {t:"Red flags: isolating me from friends and pushing secrecy. I pull back and tell someone I trust", best:true, fb:"Exactly. Isolation plus secrecy is the core of grooming. Real interest doesn't need hiding or cutting you off from friends."},
+     {t:"It's romantic that they want to keep it just us", fb:"It can feel that way. That's the point. Healthy relationships don't need to be hidden from everyone in your life."},
+     {t:"Ask for a video call to prove they're 16", fb:"Video can be faked or pre-recorded, and it moves things to a more private space. The behaviour is the warning sign, whatever their age."}]}
+  ]},
+
+{ id:"sext", icon:"\u{1F6A8}", title:"Sextortion", blurb:"The fastest-growing scam targeting teens.",
+  intro:`<p>Sextortion is blackmail: someone gets (or fakes) a sexual image of you and threatens to share it unless you pay or send more. It often targets teen boys, and it is usually run by organised criminals using fake profiles of attractive girls or boys.</p><p>It typically moves fast, sometimes within an hour: flirty message, quick escalation, they send a "photo" first, ask for one back, then immediately switch to threats and demands for money or gift cards. They often screenshot your follower list to make the threat feel real.</p><p>If this ever happens to you: <strong>it is a crime against you</strong>. You are a victim, not someone who did something wrong. This is fixable, and lots of people get through it.</p>`,
+  points:["<strong>Don't pay.</strong> Paying almost never makes them stop. It usually leads to more demands.","<strong>Stop replying.</strong> Don't negotiate or send anything else.","<strong>Save proof:</strong> screenshot the chat, their profile and username. Do not save or screenshot the images.","<strong>Report</strong> the account on the platform. Block after you've saved proof.","<strong>Tell an adult you trust today.</strong> Then report: CyberTipline (US), CEOP (UK), or your local police.","<strong>Get images blocked</strong> with Take It Down (works worldwide for images taken under 18)."],
+  pointsStyle:"checks", pointsTitle:"If it happens: the plan",
+  rule:"Don't pay. Don't send more. Don't face it alone. Tell someone today.",
+  extra:`<div class="box">Feeling like you can't cope, or like there's no way out? That feeling is real, but it will pass. Please reach out right now: a helpline, a parent, any trusted adult. <a href="help.html">Find a helpline</a>.</div>`,
+  scenarios:[
+   {q:"You followed back someone who seemed nice. Ten minutes later:", chat:[{who:"emma.xo",t:"i sent u mine, now ur turn \u{1F60F}"},{you:true,t:"nah im good"},{who:"emma.xo",t:"lol ok. i have screenshots of ur followers. pay 200 or i send ur 'pics' to all of them. u have 1 hour"}], choices:[
+     {t:"Don't pay or reply, screenshot the chat and profile, report, and tell an adult now", best:true, fb:"That's the right move. The countdown is pressure to stop you from thinking. Note: they may not even have a real image, but the plan is the same either way."},
+     {t:"Pay a small amount so they go away", fb:"Paying signals you'll pay again. Almost every case shows the demands keep coming."},
+     {t:"Delete all my accounts immediately and tell no one", fb:"Understandable panic, but deleting can remove the evidence needed to report them. Save proof, report, then decide about accounts with an adult."}]},
+   {q:"Your friend tells you this is happening to them and begs you not to tell anyone.", choices:[
+     {t:"Stay with them, tell them it's not their fault, and help them tell a trusted adult", best:true, fb:"That's being a real friend. Keeping the secret keeps them alone with it. You can go together."},
+     {t:"Keep the secret, it's their business", fb:"This is too heavy to carry alone, for them and for you. Helping them get adult support is the loyal thing to do."},
+     {t:"Message the blackmailer and threaten them back", fb:"Engaging can make things worse. Leave the criminal to platforms and police."}]}
+  ]},
+
+{ id:"deepfake", icon:"\u{1F916}", title:"Nudes, AI and deepfakes", blurb:"Fake images can cause real harm.",
+  intro:`<p>AI "nudify" apps and deepfake tools can turn an ordinary photo, even a fully clothed school photo, into a fake sexual image that looks real. This is already happening in schools.</p><p>Two things to know. First: making or sharing a sexual image of someone under 18, even a fake one, is illegal in many countries and causes serious harm. It's abuse, not a joke. Second: if it happens to you, it's not your fault, and removal tools also work for AI images.</p>`,
+  points:["Keep your accounts private and think about who can see your photos.","Never use nudify or face-swap apps on real people. Not even 'for a laugh'.","If you receive a nude of someone else: don't forward it, don't save it, report it and tell an adult.","Sending your own nudes at any age under 18 puts you at real risk, and in many places can be treated as a crime, even if it was consensual.","If a real or fake image of you is out there: Take It Down or Report Remove (UK) can help get it removed."],
+  pointsStyle:"checks", pointsTitle:"Know this",
+  rule:"Real or fake, a sexual image of someone under 18 is never okay to make, ask for, send or forward.",
+  scenarios:[
+   {q:"Someone in your year shares an AI-made nude of a classmate in a group chat. People are laughing.", choices:[
+     {t:"Don't forward or save it, report it, check on the classmate, and tell a trusted adult", best:true, fb:"That's exactly right. Every forward multiplies the harm. Reporting and supporting the target is what helps."},
+     {t:"It's fake so it doesn't matter", fb:"Fake images do real damage: shame, bullying, anxiety. And making or sharing them can be illegal."},
+     {t:"Save it as evidence", fb:"Don't save it. Possessing it can be illegal. Note who posted, where and when, and let adults and platforms handle the evidence."}]},
+   {q:"Someone you're dating asks for a nude and says 'if you trusted me you would'.", choices:[
+     {t:"Say no. Trust isn't proved by a photo, and pressure is a red flag", best:true, fb:"Exactly. Someone who respects you accepts no. Relationships end, phones get hacked, screenshots last forever."},
+     {t:"Send one with my face cropped out", fb:"Bodies, rooms and tattoos can still identify you, and it still leaves your control."},
+     {t:"Send one on a disappearing-message app", fb:"Screenshots and second phones make 'disappearing' pretty meaningless."}]}
+  ]},
+
+{ id:"consent", icon:"❤️", title:"Healthy vs controlling", blurb:"Love online shouldn't feel like surveillance.",
+  intro:`<p>Online relationships, friendships and crushes are normal. But tech can also be used to control someone. Checking someone's phone, demanding their location 24/7, or getting angry when they don't reply instantly are not signs of love. They're signs of control.</p>`,
+  points:["Demands for your passwords or to see your phone.","Always needing to know your location.","Anger if you don't answer immediately.","Telling you who you can follow or talk to.","Pressure for photos or sexual stuff."],
+  pointsTitle:"Controlling behaviour",
+  power:[["Your right","You can say no, and you can change your mind at any time, even after saying yes."],["Location","Only share live location with people you'd trust with your house keys, and review it regularly."],["Exit","Ending things with someone controlling? Change your passwords and check which devices are logged in."]],
+  rule:"Healthy = trust, respect and space. Control dressed up as love is still control.",
+  say:["I'm not comfortable with that.","No means no.","I don't share my passwords.","I'll reply when I can."],
+  scenarios:[
+   {q:"Your partner wants you to keep live location on 'so they know you're safe', and gets mad when you turn it off.", choices:[
+     {t:"That's controlling. I can keep it off and talk to someone I trust about it", best:true, fb:"Right. Caring about your safety doesn't need constant tracking, and anger about boundaries is a warning sign."},
+     {t:"Turn it back on, they just care", fb:"Care respects boundaries. Getting angry when you set one is about control."},
+     {t:"Track them back so it's equal", fb:"Mutual surveillance isn't a healthy fix. The issue is the pressure itself."}]}
+  ]},
+
+{ id:"privacy", icon:"\u{1F50D}", title:"Privacy and your footprint", blurb:"What strangers can figure out about you.",
+  intro:`<p>People can find out a lot from small things: your school logo, a street sign in a photo, your gym schedule in stories, a location tag, or the background of a video. Put together, that can show where you are and when.</p>`,
+  points:["Set accounts to private and review who follows you.","Turn off location tags and live location (like map features in social apps).","Post stories after you've left a place, not while you're there.","Check photo backgrounds for addresses, school names and number plates.","Use a different username than your real full name.","Search your own name every few months to see what's public."],
+  pointsStyle:"checks", pointsTitle:"Privacy checklist",
+  power:[["Delay posting","Post your holiday or party pics later. Nobody needs to know where you are right now."],["Audit followers","Remove followers you don't actually know. You owe nobody an audience."],["Screenshot test","Before posting: would I be okay with this being screenshotted and seen by my whole school, or a future employer?"]],
+  rule:"Share stuff, not your location, routine or identity.",
+  scenarios:[
+   {q:"You want to post a story from the bus stop near your school before class. What's the safest version?", choices:[
+     {t:"Post it later in the day, with no location tag and nothing that shows the school", best:true, fb:"That's it. Same content, way less risk."},
+     {t:"Post it now with the location tag so friends can find me", fb:"Friends can text you. A tag tells everyone, including strangers, where you are and your routine."},
+     {t:"It's fine, my account is private", fb:"Private helps, but do you know every follower? Screenshots also travel."}]}
+  ]},
+
+{ id:"security", icon:"\u{1F512}", title:"Lock down your accounts", blurb:"Passwords, 2FA and getting hacked.",
+  intro:`<p>A hacked account can be used to scam your friends, leak your DMs, or lock you out. Most hacks aren't clever. They happen because of reused passwords and fake login pages.</p>`,
+  points:["Use a different password for every account. A password manager makes this easy.","Use long passphrases: 4 or more random words.","Turn on two-factor authentication (2FA), ideally with an authenticator app.","Save your backup codes somewhere safe.","Never give anyone a login code sent to you, not even 'support' or a friend.","Check if your email appeared in a data breach (see Tools)."],
+  pointsStyle:"checks", pointsTitle:"Lockdown checklist",
+  rule:"Unique passwords + 2FA + never share codes = 99% of hacks avoided.",
+  scenarios:[
+   {q:"A friend DMs you:", chat:[{who:"your friend",t:"omg sorry i accidentally sent my code to ur number, can u send it to me?? its urgent"}], choices:[
+     {t:"Don't send it. Their account is probably hacked. I'll check with them another way", best:true, fb:"Correct. That code is the key to YOUR account. This is one of the most common account takeover tricks."},
+     {t:"Send it, they're my friend", fb:"The 'friend' is likely a hacker using their account. Sending the code hands over your account."},
+     {t:"Send it but change my password after", fb:"Too late by then. They can turn on their own 2FA and lock you out."}]}
+  ]},
+
+{ id:"scam", icon:"\u{1F4B8}", title:"Scams and easy money", blurb:"Giveaways, money mules and investment hype.",
+  intro:`<p>Scammers target teens because they assume you're online a lot and want money fast. Watch out especially for "easy money" offers to let someone use your bank account. That's called being a <strong>money mule</strong>, it's money laundering, and it can follow you for years.</p>`,
+  points:["\"Let me send money through your account, you keep 10%.\"","Crypto or trading \"mentors\" promising guaranteed profits.","Fake giveaways from celebrity look-alike accounts.","Too-cheap sneakers, tickets or game items.","Job offers that need you to pay first."],
+  pointsTitle:"Scam patterns",
+  rule:"Nobody gives away easy money. Never let anyone use your bank account, card or ID.",
+  scenarios:[
+   {q:"An account with a lot of followers offers:", chat:[{who:"cashflow.kingz",t:"want easy money? 500 for 5 min. just receive a payment and send it on. 100% legal, do it all the time"}], choices:[
+     {t:"No. That's money muling, and it's a crime even if they say it's legal", best:true, fb:"Exactly. You could lose your bank account and face charges. Report and block."},
+     {t:"Do it once, what's the harm", fb:"One time is enough to be involved in money laundering, and your bank account can be closed."},
+     {t:"Ask them to prove it's legal first", fb:"Anything they send you will be fake. There's no legal version of this."}]}
+  ]},
+
+{ id:"feed", icon:"\u{1F300}", title:"Your feed and your head", blurb:"Algorithms, rabbit holes and extreme content.",
+  intro:`<p>Your feed is built to keep you watching, not to make you feel good. It learns from every pause and replay. That can pull people into rabbit holes: extreme diets, hate, conspiracy content, or influencers who sell a very angry view of the world.</p><p>Nobody is immune to this. Noticing it is a skill.</p>`,
+  points:["Use 'not interested' and unfollow to retrain your feed.","Notice how you feel after scrolling. Drained or angry? That's data.","Check who's selling what: many 'mindset' influencers are selling courses.","Look for a second source before believing shocking claims.","Turn off autoplay and notifications you don't need. Keep phones out of the bedroom at night."],
+  pointsStyle:"checks", pointsTitle:"Take back control",
+  rule:"You train the algorithm, or it trains you.",
+  scenarios:[
+   {q:"You keep getting videos telling you that a certain group of people is to blame for everything, and you've started to believe some of it.", choices:[
+     {t:"Step back, retrain my feed, check other sources, and talk it over with someone I trust", best:true, fb:"That takes guts. Content that blames whole groups often uses anger to hook people. Talking it through helps."},
+     {t:"Watch more so I understand it fully", fb:"The algorithm will happily give you more of the same. That's how rabbit holes work."},
+     {t:"Share it so others know the truth", fb:"Check before you share. Spreading hate or misinformation can hurt real people."}]}
+  ]},
+
+{ id:"friend", icon:"\u{1F9E1}", title:"Have your friend's back", blurb:"What to do when someone tells you.",
+  intro:`<p>Teens usually tell a friend before they tell an adult. So one day, someone might come to you. How you react matters a lot.</p>`,
+  points:["<strong>Listen</strong> without judging. Don't say \"why would you do that?\"","<strong>Believe</strong> them and say it's not their fault.","<strong>Don't share</strong> their story or any images with others.","<strong>Help them tell</strong> an adult, and offer to go with them.","<strong>If they're in danger</strong>, tell an adult even if they asked you not to. That's being a good friend."],
+  pointsStyle:"checks", pointsTitle:"How to help",
+  say:["Thanks for telling me.","This isn't your fault.","You're not alone in this.","Want me to come with you to tell someone?"],
+  rule:"A good friend listens, believes, and helps get support. Some secrets are too heavy to keep.",
+  scenarios:[
+   {q:"Your friend shows you messages from an older guy who's been asking for pics. They say 'it's fine, I can handle it'.", choices:[
+     {t:"Tell them I'm worried, that it's not their fault, and help them talk to an adult", best:true, fb:"That's caring and brave. 'I can handle it' is often what someone says when they're already in deep."},
+     {t:"Respect their choice and say nothing", fb:"Respecting friends matters, but an adult asking a teen for photos is a serious risk. Getting help is respect."},
+     {t:"Post the screenshots to expose him", fb:"That can expose your friend too and mess up any investigation. Go to an adult and report it."}]}
+  ]},
+
+{ id:"plan", icon:"\u{1F9ED}", title:"When things go wrong", blurb:"Your action plan for any online emergency.",
+  intro:`<p>Whatever happened, a shared image, a hacked account, threats, someone you met who turned out to be someone else, the steps are pretty much the same. And the most important one is: you don't have to fix this alone.</p>`,
+  points:["<strong>Pause.</strong> Don't reply, don't pay, don't send anything.","<strong>Save proof.</strong> Screenshots of chats, usernames, links, dates. No intimate images.","<strong>Secure.</strong> Change passwords, turn on 2FA, log out other devices.","<strong>Report.</strong> On the platform, then to CyberTipline, CEOP, or police.","<strong>Remove.</strong> Take It Down / Report Remove for images.","<strong>Tell someone.</strong> A parent, teacher, school counsellor, or a free helpline."],
+  pointsStyle:"checks", pointsTitle:"The plan",
+  rule:"Pause. Save. Secure. Report. Remove. Tell.",
+  extra:`<p>Worried an adult will overreact or take your phone? That's a real fear. You could start with a helpline, which is free and confidential in most countries, or tell the adult first: "I need help, and I need you to stay calm." <a href="help.html">See all help options</a>.</p>`,
+  scenarios:[
+   {q:"Which step should come before blocking someone who's threatening you?", choices:[
+     {t:"Saving proof: screenshots of the chat and their profile", best:true, fb:"Right. Once blocked, the chat may disappear, and reports are stronger with evidence."},
+     {t:"Sending them one last message", fb:"No need. Any reply gives them something to work with."},
+     {t:"Deleting the app", fb:"Save proof and report first. You can always delete later."}]}
+  ]}
+]};
+</script>
+<!--QUEST-->

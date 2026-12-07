@@ -1,0 +1,200 @@
+TITLE: Kids Quest (9 à 12 ans) - {{BRAND}}
+DESC: Un jeu gratuit pour les 9-12 ans : apprends à repérer les manipulateurs en ligne, protège tes photos et sache quoi faire si quelque chose ne va pas.
+BODY:
+FOOTER: Gratuit, sans publicité, sans pistage. Fait par des bénévoles. <a href="about.html">À propos</a>
+---
+<main id="main">
+  <section id="mapwrap">
+    <div class="lhero">
+      <div class="hero-art" style="flex:0 0 auto"></div>
+      <div style="flex:1 1 300px">
+        <span class="tag">Kids Quest · 9 à 12 ans</span>
+        <h1>Deviens un vrai <span class="hl">Trickspotter</span></h1>
+        <p class="lead">Salut, moi c'est Pip ! Internet est plein de trucs super. Mais il y a aussi quelques tricheurs. Termine les 9 niveaux, gagne tes badges et obtiens ton diplôme de héros. Tu peux commencer par le niveau que tu veux.</p>
+      </div>
+    </div>
+    <div class="card" style="margin:16px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>Tes badges</strong><span id="count" class="muted"></span></div>
+      <div class="progressbar"><span id="bar"></span></div>
+      <div class="badges" id="badges"></div>
+      <p class="muted" style="margin:0;font-size:.85rem">Tes badges sont enregistrés seulement sur cet appareil. <button class="btn alt small" id="reset">Recommencer</button></p>
+    </div>
+    <div class="grid" id="map"></div>
+  </section>
+
+  <section id="level" class="hidden"></section>
+
+  <section id="cert" class="hidden">
+    <div class="cert">
+      <h2>&#x1F3C5; Diplôme de héros</h2>
+      <p>Ce diplôme montre que</p>
+      <p><input aria-label="Écris ton prénom" placeholder="ton prénom"></p>
+      <p>a terminé les 9 niveaux de la Kids Quest de <strong>{{BRAND}}</strong> et sait repérer les tricheurs, protéger ses photos et demander de l'aide.</p>
+      <p style="font-size:2rem">&#x1F6E1;&#xFE0F; &#x1F989; &#x2B50;</p>
+      <p style="font-size:.85rem">Ton prénom n'est enregistré ni envoyé nulle part.</p>
+      <button class="btn" id="printcert">Imprimer mon diplôme</button>
+    </div>
+  </section>
+
+  <section class="helpstrip">
+    <h2 style="margin-top:0">Quelque chose ne va pas en ce moment ?</h2>
+    <p>Parles-en à un adulte de confiance. Tu n'auras pas d'ennuis. Tu peux aussi appeler gratuitement le <strong>3018</strong> (France), le <strong>103</strong> (Belgique) ou le <strong>147</strong> (Suisse). <a href="help.html">Plus d'aide</a>.</p>
+  </section>
+</main>
+---
+<script>
+"use strict";
+document.querySelector(".hero-art").innerHTML = ART.pip;
+
+window.TRACK = { id:"kids", word:t("level"), levels:[
+{ id:"team", icon:"\u{1F91D}", art:"team", title:"Forme ton équipe de sécurité", blurb:"Les adultes qui sont là pour toi.",
+  intro:`<p>Chaque héros a une équipe. Ton équipe de sécurité, ce sont des adultes en qui tu as confiance. Tu vas les voir quand quelque chose en ligne (ou dans la vraie vie) te semble bizarre, effrayant ou pas clair.</p><p>Essaie : lève ta main. Chaque doigt est un adulte de confiance. Tu peux en trouver cinq ?</p>`,
+  extra:`<div class="box"><strong>Ma main de sécurité</strong> <span class="muted">(juste pour toi, rien n'est enregistré)</span><div class="hand" style="margin-top:8px">
+    <div><label>Pouce</label><input placeholder="ex. maman ou papa"></div><div><label>Index</label><input placeholder="ex. mamie"></div><div><label>Majeur</label><input placeholder="ex. ma maîtresse"></div><div><label>Annulaire</label><input placeholder="ex. ma tante"></div><div><label>Auriculaire</label><input placeholder="ex. l'infirmière de l'école"></div></div>
+    <p class="muted" style="margin-bottom:0">Astuce : choisis des adultes de différents endroits, comme la maison, l'école et la famille. Si l'un d'eux n'est pas là, il t'en reste quatre.</p></div>
+    <h3>Écoute ton sentiment « oh-oh »</h3><p>Parfois, ton corps sait avant ta tête. Mal au ventre, cœur qui bat vite, ou juste « hmm, c'est bizarre ». C'est ton sentiment oh-oh. C'est comme une alarme intégrée. Quand elle sonne, arrête-toi et parle à quelqu'un de ton équipe.</p>`,
+  rule:"Tu n'as jamais d'ennuis quand tu demandes de l'aide. En parler, ce n'est pas rapporter. En parler protège les gens.",
+  scenarios:[
+   {q:"Tu as vu quelque chose en ligne qui t'a mis mal à l'aise et t'a embrouillé. Tu n'arrêtes pas d'y penser. Que fais-tu ?", choices:[
+     {t:"J'en parle à quelqu'un de mon équipe de sécurité, même si c'est gênant", best:true, fb:"Oui ! Partager un sentiment désagréable le rend plus petit. Un adulte de confiance peut t'aider à comprendre ce que tu as vu."},
+     {t:"Je le garde pour moi, je ne veux déranger personne", fb:"Tu ne déranges jamais. Garder ça pour toi peut le rendre plus gros et plus lourd."},
+     {t:"J'en regarde encore pour mieux comprendre", fb:"En regarder plus rend souvent le malaise pire. Ferme et parles-en à quelqu'un."}]},
+   {q:"Tu en as parlé à un adulte, mais il était trop occupé pour écouter. Et maintenant ?", choices:[
+     {t:"Je vais voir la personne suivante sur ma main de sécurité", best:true, fb:"Exactement ! C'est pour ça que tu as cinq doigts. Continue d'en parler jusqu'à ce que quelqu'un t'écoute."},
+     {t:"J'abandonne, tout le monde s'en fiche", fb:"Certains adultes sont occupés ou ne comprennent pas tout de suite. Ça ne veut pas dire que tout le monde s'en fiche. Essaie le suivant."},
+     {t:"Je demande plutôt conseil à un ami en ligne", fb:"Les amis en ligne que tu n'as jamais rencontrés ne peuvent pas vraiment t'aider, et certains ne sont pas ceux qu'ils disent. Va voir un vrai adulte."}]}
+  ]},
+
+{ id:"who", icon:"\u{1F575}️", art:"trickster", title:"Qui est vraiment là ?", blurb:"N'importe qui peut se faire passer pour n'importe qui.",
+  intro:`<p>En ligne, une photo de profil, un prénom et un âge, ce sont juste des choses que quelqu'un a tapées. Elles peuvent être fausses. Un « enfant de ton âge » peut être un adulte. Un « gamer célèbre » peut être quelqu'un d'autre.</p><p>La plupart des gens en ligne sont sympas. Mais tu ne peux pas voir qui est derrière l'écran. Alors c'est malin d'être prudent avec tous ceux que tu n'as pas rencontrés en vrai.</p>`,
+  points:["Quelqu'un que tu connais seulement en ligne reste un inconnu, même après des semaines de discussion.","Il dit avoir ton âge, mais tu ne peux pas vérifier.","Il aime exactement les mêmes choses que toi. Les tricheurs t'imitent parfois pour avoir l'air de te correspondre parfaitement."],
+  pointsTitle:"Attention à",
+  rule:"Les amis seulement en ligne sont des inconnus. Tes vraies infos sont pour tes vrais amis.",
+  power:[["Vérifie le profil","Le compte est tout neuf ? Peu de publications ? Seulement des photos d'autres personnes ? Sois encore plus prudent."],["Seulement les vrais amis","N'accepte que les demandes d'amis de personnes que tu connais dans la vraie vie."],["Profil privé","Demande à un adulte de t'aider à mettre tes comptes en privé."]],
+  scenarios:[
+   {q:"Dans un jeu, un joueur que tu ne connais pas t'envoie une demande d'ami.", chat:[{who:"Sky_Gamer_11",t:"saluuut t trop fort à ce jeu !! on devient amis ? j'ai 11 ans aussi"}], choices:[
+     {t:"Je ne le connais pas en vrai, alors je refuse", best:true, fb:"Bon choix. Tu peux rester sympa dans le jeu sans ajouter des inconnus à ta liste d'amis."},
+     {t:"J'accepte, il a 11 ans comme moi", fb:"Il DIT qu'il a 11 ans. N'importe qui peut taper un nombre. Tu ne peux pas vérifier."},
+     {t:"J'accepte mais je lui demande une photo pour vérifier", fb:"Les photos peuvent aussi être fausses ou volées. Et si tu demandes des photos, il pourrait bientôt demander les tiennes."}]},
+   {q:"Qu'est-ce que tu peux partager avec quelqu'un que tu connais seulement en ligne ?", choices:[
+     {t:"Ton jeu préféré", best:true, fb:"Exact. Les loisirs, c'est bon. Tout ce qui montre où tu es ou qui tu es dans la vraie vie reste privé."},
+     {t:"Le nom de ton école", fb:"Ton école dit à quelqu'un où te trouver chaque jour. Garde-la pour toi."},
+     {t:"Un selfie avec le maillot de ton club", fb:"Un logo de club montre où tu es chaque semaine. Et ton visage est aussi une info privée."}]}
+  ]},
+
+{ id:"secrets", icon:"\u{1F92B}", art:"megaphone", title:"Secrets et surprises", blurb:"La sonnette d'alarme des secrets.",
+  intro:`<p>Une <strong>surprise</strong>, c'est quelque chose de joyeux que tout le monde découvre bientôt, comme un cadeau d'anniversaire. Un <strong>secret</strong>, c'est quelque chose qu'on te demande de cacher, peut-être pour toujours.</p><p>Les surprises, c'est génial. Mais si quelqu'un te demande de garder un secret pour tes parents, c'est une sonnette d'alarme. Les personnes bienveillantes n'ont pas besoin que tu caches des choses aux adultes qui s'occupent de toi.</p>`,
+  points:["« Ne le dis pas à tes parents. »","« Ça reste entre nous. »","« Les adultes ne nous comprendraient pas. »","« Si tu le dis, tu vas avoir des ennuis. » (C'est faux !)"],
+  pointsTitle:"Phrases d'alarme",
+  rule:"Pas de secrets pour tes parents. Seulement des surprises. Si quelqu'un veut un secret avec toi, dis-le à ton équipe de sécurité.",
+  scenarios:[
+   {q:"Ton ami en ligne dit quelque chose qui te met un peu mal à l'aise.", chat:[{who:"Sky_Gamer_11",t:"au fait dis rien à ta mère sur moi ok ? elle comprendrait pas. c notre truc \u{1F609}"}], choices:[
+     {t:"C'est une sonnette d'alarme. J'arrête de discuter et j'en parle à un adulte", best:true, fb:"Parfait. Un vrai ami n'a jamais besoin d'être caché. Tu as bien fait."},
+     {t:"Je garde le secret, c'est spécial d'avoir un ami secret", fb:"Se sentir spécial, c'est justement comme ça que les tricheurs accrochent les gens. Un vrai ami n'a pas besoin d'être caché."},
+     {t:"Je lui demande pourquoi", fb:"Il aura sûrement une réponse maligne. Tu n'as pas besoin de raison. Un secret pour tes parents, c'est déjà une raison suffisante pour en parler."}]},
+   {q:"Ta cousine prépare une fête surprise pour ton papa et dit : « Ne dis rien à papa ! » C'est d'accord ?", choices:[
+     {t:"Oui, c'est une surprise. C'est joyeux et papa le saura bientôt", best:true, fb:"Exact ! Les surprises sont joyeuses et ne durent pas. Les secrets qui te mettent mal à l'aise, c'est différent."},
+     {t:"Non, je dois le dire à papa tout de suite", fb:"C'est une surprise joyeuse qui s'arrête à la fête. La sonnette d'alarme, c'est pour les secrets qui cachent quelque chose ou qui te mettent mal à l'aise."},
+     {t:"Je ne sais pas, donc je garde tous les secrets qu'on me dit", fb:"Tous les secrets ne sont pas d'accord. Demande-toi : est-ce joyeux, et tout le monde va-t-il le savoir bientôt ? Sinon, parles-en à un adulte."}]}
+  ]},
+
+{ id:"tricks", icon:"\u{1FA9D}", art:"fishhook", title:"Repère les ruses", blurb:"Comment les tricheurs essaient de t'accrocher.",
+  intro:`<p>Certains adultes (et parfois des enfants plus âgés) essaient de piéger des enfants en ligne. Les spécialistes appellent ça le <em>pédopiégeage</em> ou <em>grooming</em>. Ça marche comme la pêche : d'abord l'appât, puis l'hameçon. Si tu connais les ruses, tu vois l'hameçon avant qu'il t'attrape.</p>`,
+  points:["<strong>L'appât :</strong> plein de compliments, de cadeaux, de pièces ou de skins, « tu es tellement mature pour ton âge ».","<strong>L'ami spécial :</strong> « je te comprends mieux que personne ».","<strong>Le secret :</strong> « ne parle de nous à personne ».","<strong>La pièce privée :</strong> « parlons sur une autre appli » ou « allume ta caméra ».","<strong>La demande :</strong> demander des photos, des infos personnelles ou un rendez-vous.","<strong>Le piège :</strong> si tu dis non, il se fâche, devient triste ou menace."],
+  pointsTitle:"Les ruses des tricheurs",
+  rule:"Tu vois une ruse ? Stop, bloque, et parles-en à ton équipe de sécurité. Pas besoin d'être sûr. En parler, c'est toujours bien.",
+  say:["Non merci.","Je ne fais pas ça.","Je n'ai pas le droit.","Mes parents regardent mon téléphone.","Salut."],
+  scenarios:[
+   {q:"Un joueur est super gentil depuis des semaines et maintenant il te propose quelque chose.", chat:[{who:"Pro_Helper",t:"t mon meilleur pote ici. je t'envoie 2000 pièces gratuites ! ajoute-moi juste sur mon autre appli, c plus simple pour parler"}], choices:[
+     {t:"Des cadeaux gratuits et une autre appli, ce sont deux ruses. Je dis non et j'en parle à un adulte", best:true, fb:"Tu as repéré l'appât ET la pièce privée. Ça, c'est penser comme un héros."},
+     {t:"Je prends les pièces mais je reste sur cette appli", fb:"Les cadeaux sont un appât. Ils peuvent te donner l'impression de lui devoir quelque chose plus tard."},
+     {t:"Je vais sur l'autre appli, c'est juste pour discuter", fb:"Les tricheurs aiment les applis privées, parce que personne ne peut voir ou signaler ce qui s'y passe."}]},
+   {q:"Tu as dit non et maintenant il est fâché.", chat:[{who:"Pro_Helper",t:"waouh après tout ce que j'ai fait pour toi ?? t trop méchant. si tu pars je dis à tout le monde que t'es un menteur"}], choices:[
+     {t:"Je le bloque, je fais une capture d'écran de la discussion et j'en parle à mon équipe de sécurité", best:true, fb:"Oui ! La culpabilité et les menaces, c'est le piège. Un vrai ami respecte un non. Bloquer, ce n'est pas méchant, c'est malin."},
+     {t:"Je m'excuse et je fais ce qu'il veut pour qu'il se calme", fb:"Céder, ça pousse souvent à demander encore plus. Dire non, c'était bien."},
+     {t:"Je me dispute avec lui jusqu'à ce qu'il arrête", fb:"Se disputer, c'est continuer à lui parler. Bloque-le et parles-en plutôt."}]}
+  ]},
+
+{ id:"photos", icon:"\u{1F4F8}", art:"photo", title:"Tes photos sont à toi", blurb:"Les photos restent avec toi. Avec l'IA, c'est encore plus important.",
+  intro:`<p>Voici l'une des règles les plus importantes de tout ce site : <strong>n'envoie jamais de photos de ton corps à personne</strong>. Ni à un inconnu, ni à un ami, même s'il en envoie une d'abord ou dit que tout le monde le fait.</p><p>Une fois qu'une photo est envoyée, tu ne peux plus la récupérer. Elle peut être copiée et partagée en quelques secondes. Et aujourd'hui, des ordinateurs avec l'IA peuvent même transformer une photo normale en fausse photo qui a l'air vraie. C'est pour ça que moins il y a de photos de toi en ligne, plus tu es en sécurité.</p>`,
+  points:["Mets un avatar, un dessin ou ton animal comme photo de profil au lieu de ton visage.","Demande avant de publier des photos de tes amis. Et demande aux autres de te demander aussi.","Désactive la localisation dans ton appareil photo et tes applis.","Si quelqu'un te demande des photos de ton corps, c'est toujours un signal d'alerte, peu importe qui c'est."],
+  pointsStyle:"checks", pointsTitle:"Les règles des photos",
+  rule:"Photos de ton corps : jamais. Photos de ton visage : le moins possible, et seulement à des gens que tu connais en vrai.",
+  say:["Non.","Je n'envoie pas de photos.","Pourquoi tu me demandes ça ?","Je vais le dire à ma mère."],
+  scenarios:[
+   {q:"Quelqu'un dans une discussion te demande une photo.", chat:[{who:"Jay",t:"t'as l'air mignon, tu m'envoies une photo ? juste ton visage, c rien"}], choices:[
+     {t:"Non. Je n'envoie pas de photos à des gens que je connais seulement en ligne", best:true, fb:"Exactement. Même « juste ton visage » peut être détourné, et c'est souvent le premier petit pas pour demander plus."},
+     {t:"J'envoie une photo avec un filtre rigolo, comme ça ce n'est pas vraiment moi", fb:"Les filtres peuvent être enlevés, et c'est quand même toi. La réponse, c'est simplement non."},
+     {t:"J'en envoie une et je la supprime tout de suite", fb:"La supprimer chez toi ne la supprime pas chez lui. Il peut faire une capture d'écran en une seconde."}]},
+   {q:"Pourquoi même une photo normale peut-elle être risquée aujourd'hui ?", choices:[
+     {t:"Parce que l'IA peut la transformer en fausse image qui a l'air vraie", best:true, fb:"Exact. C'est pour ça que garder ses photos privées est plus important que jamais. Et si ça arrive, ce n'est PAS ta faute, et des adultes peuvent aider à la faire retirer."},
+     {t:"Ce n'est pas risqué du tout", fb:"La plupart du temps, il ne se passe rien, mais on peut fabriquer de fausses images à partir de vraies. Les garder privées, c'est malin."},
+     {t:"Parce que les photos cassent ton téléphone", fb:"Haha, non ! Le risque, c'est que quelqu'un copie ou modifie la photo."}]}
+  ]},
+
+{ id:"shield", icon:"\u{1F511}", art:"shield", title:"Ton bouclier d'infos", blurb:"Mots de passe, localisation et infos privées.",
+  intro:`<p>Certaines infos sont comme une clé de ta vraie vie : ton nom complet, ton adresse, ton école, ton numéro de téléphone, l'endroit où tu es en ce moment et tes mots de passe. Garde-les derrière ton bouclier.</p>`,
+  points:["Crée un mot de passe solide avec 3 ou 4 mots au hasard, comme <em>violet-taco-fusée-lune</em>. Long, c'est mieux que compliqué.","Ne partage jamais tes mots de passe avec tes amis. Seulement avec un parent.","Désactive le partage de localisation dans les applis et les jeux, sauf si ta famille l'utilise ensemble.","Ne publie pas de photos où l'on voit ton numéro de maison, un panneau de rue ou ton école.","Déconnecte-toi sur les ordinateurs partagés."],
+  pointsStyle:"checks", pointsTitle:"Liste du bouclier",
+  rule:"Les infos privées restent privées. Tes mots de passe, tu les partages seulement avec tes parents.",
+  power:[["Astuce du mot de passe rigolo","Choisis 4 mots au hasard et imagine une image rigolote avec. Tu t'en souviendras, personne ne pourra deviner."],["Vérifie la localisation","Avec un adulte, ouvre tes réglages et regarde quelles applis savent où tu es."],["Connexion en deux étapes","Demande à un adulte d'activer la connexion en deux étapes. Comme ça, un mot de passe volé ne suffit pas pour ouvrir ton compte."]],
+  scenarios:[
+   {q:"Ta meilleure amie te demande le mot de passe de ton jeu pour t'aider à monter de niveau.", choices:[
+     {t:"Dire non gentiment. Les mots de passe, c'est seulement pour moi et mes parents", best:true, fb:"Exact. Même les bons amis peuvent se fâcher, faire des erreurs ou se faire piéger. Garde ton mot de passe pour toi."},
+     {t:"Le partager, c'est ma meilleure amie", fb:"Les amitiés changent. Quelqu'un avec ton mot de passe peut te bloquer l'accès ou se faire passer pour toi."},
+     {t:"Le partager et le changer demain", fb:"Il peut se passer beaucoup de choses en une journée. Garde-le pour toi, tout simplement."}]},
+   {q:"Quel mot de passe est le plus solide ?", choices:[
+     {t:"tortue-banane-nuage-tambour", best:true, fb:"Oui ! Long et au hasard. Facile à retenir pour toi, difficile à deviner pour les autres."},
+     {t:"Max2015", fb:"Un prénom avec une année, c'est une des premières choses que les gens essaient."},
+     {t:"motdepasse123", fb:"C'est un des mots de passe les plus utilisés. Il est deviné en quelques secondes."}]}
+  ]},
+
+{ id:"mean", icon:"\u{1F494}", art:"megaphone", title:"Quand les gens sont méchants", blurb:"Le harcèlement en ligne et comment aider.",
+  intro:`<p>Parfois, des gens disent des choses blessantes en ligne, mettent quelqu'un à l'écart exprès, partagent des photos gênantes ou répandent des mensonges. C'est du cyberharcèlement. Ce n'est jamais acceptable, et ce n'est jamais ta faute si ça t'arrive.</p>`,
+  points:["<strong>Ne réponds pas.</strong> Les harceleurs veulent une réaction.","<strong>Fais une capture d'écran.</strong> Garde des preuves des messages méchants.","<strong>Bloque et signale</strong> le compte dans l'appli.","<strong>Parles-en</strong> à quelqu'un de ton équipe de sécurité."],
+  pointsStyle:"checks", pointsTitle:"Si ça t'arrive",
+  extra:`<h3>Agis au lieu de regarder</h3><p>Si tu vois quelqu'un se faire embêter, tu peux aider sans te battre : ne like pas et ne partage pas les trucs méchants, envoie un message gentil à la personne (« c'était pas cool, ça va ? »), signale et parles-en à un adulte.</p>`,
+  rule:"Ne pas répondre, garder des preuves, bloquer, signaler, en parler. Et sois gentil : derrière chaque écran, il y a une vraie personne.",
+  scenarios:[
+   {q:"Dans le groupe de ta classe, quelqu'un publie une photo modifiée et méchante d'un camarade. D'autres envoient des émojis qui rient.", choices:[
+     {t:"Ne pas réagir, signaler, envoyer un message gentil au camarade et en parler à un adulte", best:true, fb:"C'est ça, agir au lieu de regarder. De petits gestes gentils font une grande différence pour la personne embêtée."},
+     {t:"Envoyer un émoji qui rit pour faire comme tout le monde", fb:"Participer, même avec un émoji, rend les choses pires pour la personne blessée."},
+     {t:"Le transférer à mes amis pour montrer que c'est méchant", fb:"Transférer le diffuse encore plus, même si tu as de bonnes intentions. Signale-le plutôt."}]},
+   {q:"Quelqu'un t'envoie sans arrêt des messages méchants. Quel est le premier bon réflexe ?", choices:[
+     {t:"Faire des captures d'écran, puis bloquer et en parler à un adulte", best:true, fb:"Oui. Avec des preuves, les adultes et l'appli peuvent agir. Bloquer te donne la paix."},
+     {t:"Renvoyer quelque chose d'encore plus méchant", fb:"Ça lui donne la réaction qu'il veut, et tu pourrais aussi avoir des ennuis."},
+     {t:"Supprimer mon compte pour toujours", fb:"Tu n'as pas à disparaître à cause du mauvais comportement de quelqu'un d'autre. D'abord bloquer, signaler et en parler."}]}
+  ]},
+
+{ id:"scams", icon:"\u{1F381}", art:"fishhook", title:"Trop beau pour être vrai", blurb:"Pièces gratuites, cadeaux et faux liens.",
+  intro:`<p>« Pièces GRATUITES ! », « Tu as gagné un téléphone ! », « Clique ici pour des skins gratuits ! » Ce sont souvent des arnaques. Les arnaqueurs veulent ton mot de passe, l'argent de tes parents ou mettre un logiciel malveillant sur ton appareil.</p>`,
+  points:["Des générateurs de monnaie de jeu gratuite. Ça n'existe pas.","« Tu as gagné ! » pour un concours auquel tu n'as jamais participé.","Des messages qui te pressent : « plus que 5 minutes ! »","Des liens qui te demandent de te connecter.","Quelqu'un qui veut que tu utilises la carte bancaire d'un parent."],
+  pointsTitle:"Alarmes anti-arnaque",
+  rule:"Si c'est trop beau pour être vrai, c'est que ce n'est pas vrai. Ne clique pas, ne te connecte pas, demande à un adulte.",
+  power:[["Prends le chemin long","Ne te connecte jamais via un lien reçu dans un message. Ouvre toi-même la vraie appli."],["Demande d'abord","N'achète jamais rien et ne tape jamais de numéro de carte sans un adulte."],["Signale","Utilise le bouton signaler sur les messages d'arnaque pour qu'ils touchent moins d'enfants."]],
+  scenarios:[
+   {q:"Tu reçois un message dans ton jeu :", chat:[{who:"FreeCoinsOfficial",t:"\u{1F389} BRAVO ! Tu as gagné 10 000 pièces gratuites ! Connecte-toi ici dans les 10 min pour les récupérer : free-coins-now.xyz"}], choices:[
+     {t:"C'est une arnaque. Je ne clique pas et je signale", best:true, fb:"Bien vu. Les vrais jeux ne donnent jamais de cadeaux comme ça, et le lien volerait ton mot de passe."},
+     {t:"Cliquer vite avant la fin du temps", fb:"La limite de temps est une ruse pour te presser. Quand on se dépêche, on ne réfléchit plus."},
+     {t:"Cliquer mais ne pas taper mon mot de passe", fb:"Juste cliquer peut déjà être risqué. Ne clique pas du tout."}]}
+  ]},
+
+{ id:"wrong", icon:"\u{1F4AA}", art:"pip", title:"Ce n'est jamais ta faute", blurb:"Quoi faire si quelque chose s'est déjà mal passé.",
+  intro:`<p>Peut-être que quelqu'un t'a piégé. Peut-être que tu as envoyé une photo et que maintenant tu as peur. Peut-être que quelqu'un te menace. Écoute bien : <strong>tu n'auras pas d'ennuis, et ce n'est pas ta faute.</strong> C'est la personne qui t'a piégé qui a mal agi.</p><p>Les tricheurs disent souvent « si tu le dis, tu auras des ennuis » ou « je vais la partager ». C'est un mensonge pour que tu te taises. En parler, c'est la sortie.</p>`,
+  points:["<strong>Arrête</strong> de répondre. N'envoie plus rien, même s'il te menace.","<strong>Garde des preuves</strong> : fais une capture de la discussion et de son pseudo. (Ne garde pas et ne capture pas de photos de corps.)","<strong>Bloque et signale</strong> le compte.","<strong>Parles-en</strong> tout de suite à ton équipe de sécurité. Elle peut aider à faire retirer les photos."],
+  pointsStyle:"checks", pointsTitle:"Le plan de secours",
+  rule:"Stop. Garde des preuves. Bloque. Parles-en. Tu es courageux de demander de l'aide.",
+  extra:`<div class="box">Une photo de toi a été partagée ? Il existe des outils gratuits pour la faire retirer d'Internet. Un adulte peut t'aider avec <a href="https://takeitdown.ncmec.org" rel="noopener noreferrer">Take It Down</a> ou en appelant le 3018 (France). Plus d'infos sur la <a href="help.html">page d'aide</a>.</div>`,
+  scenarios:[
+   {q:"Quelqu'un dit qu'il va partager une photo de toi si tu n'en envoies pas d'autres.", choices:[
+     {t:"Arrêter de répondre et en parler tout de suite à un adulte de confiance", best:true, fb:"Oui. En envoyer d'autres ne fait jamais arrêter. Les adultes et les lignes d'aide savent gérer ça. Tu n'es pas seul."},
+     {t:"En envoyer d'autres pour qu'il me laisse tranquille", fb:"Il ne te laissera pas tranquille. Il en demandera encore. Arrête et parles-en."},
+     {t:"Garder le secret parce que je vais avoir des ennuis", fb:"Tu n'auras PAS d'ennuis. Cette peur, c'est exactement ce que le tricheur utilise. Parles-en à quelqu'un aujourd'hui."}]},
+   {q:"À qui la faute quand quelqu'un piège un enfant en ligne ?", choices:[
+     {t:"À la personne qui l'a piégé", best:true, fb:"Toujours. Jamais à l'enfant. Même si l'enfant a fait une erreur ou n'a pas respecté une règle."},
+     {t:"À l'enfant, parce qu'il lui a parlé", fb:"Non. Les tricheurs sont doués pour piéger. C'est à 100 % leur faute."},
+     {t:"À personne", fb:"C'est la faute du tricheur. C'est pour ça que les adultes et la police prennent ça au sérieux."}]}
+  ]}
+]};
+</script>
+<!--QUEST-->

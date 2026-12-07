@@ -1,0 +1,175 @@
+TITLE: Real Talk voor tieners (13+) - {{BRAND}}
+DESC: Sextortion, deepfakes, manipulatie, oplichting en privacy, uitgelegd zonder preek. Met echte situaties om te oefenen en een plan voor als het misgaat.
+BODY: teen
+FOOTER: Gratis, geen reclame, geen tracking. Gemaakt door vrijwilligers. <a href="about.html">Over deze site</a>
+---
+<main id="main">
+  <section id="mapwrap">
+    <span class="tag">Real Talk · 13+</span>
+    <h1>Online, maar <span class="hl">niet naïef</span>.</h1>
+    <p class="lead">Geen preken, geen "leg die telefoon nou eens weg". Je bent toch online, dus hier lees je hoe manipulatie echt werkt, hoe je jezelf en je vrienden beschermt en wat je precies doet als het misgaat. 10 onderwerpen, elk met echte situaties om te oefenen.</p>
+    <div class="card" style="margin:16px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>Voortgang</strong><span id="count" class="muted"></span></div>
+      <div class="progressbar"><span id="bar"></span></div>
+      <div class="badges" id="badges"></div>
+      <p class="muted" style="margin:0;font-size:.85rem">Alleen op dit apparaat bewaard. <button class="btn alt small" id="reset">Wissen</button></p>
+    </div>
+    <div class="grid" id="map"></div>
+  </section>
+
+  <section id="level" class="hidden"></section>
+
+  <section id="cert" class="hidden">
+    <div class="card center">
+      <h2 style="margin-top:0">&#x2705; Alle 10 onderwerpen gedaan</h2>
+      <p>Je weet nu meer over online manipulatie dan de meeste volwassenen. Doe er twee dingen mee: check vandaag je eigen privacy-instellingen, en wees de vriend bij wie anderen terechtkunnen als het misgaat.</p>
+      <button class="btn" id="printcert">Print een samenvatting</button>
+    </div>
+  </section>
+
+  <section class="helpstrip">
+    <h2 style="margin-top:0">Zit je nu in de problemen?</h2>
+    <p>Bedreigt iemand je, is er een foto uitgelekt, of wordt het je allemaal te veel? Je bent niet de eerste en je staat er niet alleen voor. <strong>Niet betalen, niets meer sturen, vertel het iemand.</strong> Hulplijn Offlimits: <strong>020-261 52 75</strong>. België: Child Focus <strong>116 000</strong>. <a href="help.html">Meer hulp</a>.</p>
+  </section>
+</main>
+---
+<script>
+"use strict";
+window.TRACK = { id:"teens", word:t("topic"), levels:[
+{ id:"manip", icon:"\u{1F3AD}", title:"Hoe manipulatie werkt", blurb:"Grooming ziet er anders uit dan je denkt.",
+  intro:`<p>Vergeet het beeld van een enge vreemde man. Mensen die tieners online misbruiken, zijn vaak goed in normaal overkomen: een leuk account van jouw leeftijd, een vriendelijke oudere gamer, iemand die je "snapt", soms zelfs iemand van je eigen school of uit je omgeving. Het kan ook een andere tiener zijn.</p><p>Het patroon is belangrijker dan de persoon. Het gaat meestal in stapjes, elke stap net iets verder dan de vorige, zodat niets als een grote sprong voelt.</p>`,
+  points:["<strong>Snel heel close:</strong> constant aandacht, complimentjes, \"ik heb nog nooit zo'n klik gehad met iemand\".","<strong>Wij tegen de rest:</strong> \"je vrienden en ouders snappen je niet zoals ik\".","<strong>Geheimhouden:</strong> het contact verborgen houden, chats verwijderen.","<strong>Van platform wisselen:</strong> van een open game of app naar privéchats, verdwijnende berichten of versleutelde apps.","<strong>Grenzen aftasten:</strong> seksuele grapjes, \"truth or dare\", kleine verzoekjes die langzaam groter worden.","<strong>Schuldgevoel en dreigen</strong> als je afstand neemt."],
+  pointsTitle:"Het patroon",
+  rule:"Let op het patroon, niet alleen op de persoon. Geheimhouden plus druk betekent: stap eruit en praat met iemand.",
+  power:[["Onderbuikcheck","Zou je het oké vinden als een volwassene die je vertrouwt deze chat leest? Zo niet, vraag je dan af waarom diegene het zo laat voelen."],["Rustig aan","Druk om snel te beslissen is een tactiek. Een goed persoon kan wachten."],["Tweede mening","Laat de chat zien aan een vriend of volwassene. Van buitenaf is manipulatie makkelijker te zien."]],
+  scenarios:[
+   {q:"Je praat al twee weken met iemand. Diegene is 16, grappig en echt into jou.", chat:[{who:"Leo",t:"eerlijk jij bent de enige met wie ik kan praten. je vrienden klinken best nep tbh. laten we ons geheim houden, mensen maken het alleen maar kapot"}], choices:[
+     {t:"Rode vlaggen: me afzonderen van vrienden en aandringen op geheimhouden. Ik neem afstand en vertel het iemand die ik vertrouw", best:true, fb:"Precies. Afzonderen plus geheimhouden is de kern van grooming. Echte interesse hoeft niet verstopt te worden en snijdt je niet af van je vrienden."},
+     {t:"Romantisch dat diegene het alleen tussen ons wil houden", fb:"Zo kan het voelen. Dat is precies de bedoeling. Gezonde relaties hoeven niet verstopt te worden voor iedereen in je leven."},
+     {t:"Vragen om te videobellen om te bewijzen dat diegene 16 is", fb:"Video kan nep of vooraf opgenomen zijn, en het brengt het contact naar een nog privéplek. Het gedrag is het waarschuwingsteken, wat de leeftijd ook is."}]}
+  ]},
+
+{ id:"sext", icon:"\u{1F6A8}", title:"Sextortion", blurb:"De snelst groeiende oplichting gericht op tieners.",
+  intro:`<p>Sextortion is chantage: iemand krijgt (of maakt nep) een seksueel getinte foto van jou en dreigt die te delen, tenzij je betaalt of meer stuurt. Vaak gaat het om tienerjongens, en meestal zitten er georganiseerde criminelen achter met nepprofielen van aantrekkelijke meiden of jongens.</p><p>Het gaat meestal heel snel, soms binnen een uur: flirterig bericht, het gaat snel verder, ze sturen eerst zelf een "foto", vragen er een terug en gaan daarna meteen over op dreigen en eisen geld of cadeaukaarten. Vaak maken ze een screenshot van je volgerslijst, zodat de dreiging echt lijkt.</p><p>Overkomt dit jou? Dan geldt: <strong>dit is een misdrijf tegen jou</strong>. Jij bent het slachtoffer, niet iemand die iets fout deed. Het is op te lossen, en veel mensen komen er goed doorheen.</p>`,
+  points:["<strong>Betaal niet.</strong> Betalen laat ze bijna nooit stoppen. Meestal komen er dan alleen meer eisen.","<strong>Stop met reageren.</strong> Niet onderhandelen en niets meer sturen.","<strong>Bewaar bewijs:</strong> screenshots van de chat, hun profiel en gebruikersnaam. Bewaar de beelden niet en maak er geen screenshots van.","<strong>Meld</strong> het account bij het platform. Blokkeer pas als je bewijs hebt bewaard.","<strong>Vertel het vandaag nog aan een volwassene die je vertrouwt.</strong> Meld het daarna bij de politie. De hulplijn van Offlimits (NL) of Child Focus (BE) helpt je daarbij.","<strong>Laat beelden blokkeren</strong> met Take It Down (werkt wereldwijd voor beelden gemaakt toen je jonger was dan 18)."],
+  pointsStyle:"checks", pointsTitle:"Als het gebeurt: het plan",
+  rule:"Niet betalen. Niets meer sturen. Er niet alleen mee blijven zitten. Vertel het vandaag iemand.",
+  extra:`<div class="box">Heb je het gevoel dat je het niet aankunt, of dat er geen uitweg is? Dat gevoel is echt, maar het gaat over. Neem nu contact op: een hulplijn, een ouder, een volwassene die je vertrouwt. Denk je aan zelfdoding? Bel <strong>0800-0113</strong> (NL) of <strong>1813</strong> (BE). <a href="help.html">Alle hulplijnen</a>.</div>`,
+  scenarios:[
+   {q:"Je volgde iemand terug die aardig leek. Tien minuten later:", chat:[{who:"emma.xo",t:"ik stuurde de mijne, nu jij \u{1F60F}"},{you:true,t:"nee laat maar"},{who:"emma.xo",t:"lol ok. ik heb screenshots van je volgers. betaal 200 of ik stuur je 'foto's' naar allemaal. je hebt 1 uur"}], choices:[
+     {t:"Niet betalen of reageren, screenshots van chat en profiel maken, melden en het nu een volwassene vertellen", best:true, fb:"Dat is de goede zet. Het aftellen is druk om je niet te laten nadenken. Let op: misschien hebben ze niet eens een echte foto, maar het plan is in beide gevallen hetzelfde."},
+     {t:"Een klein bedrag betalen zodat ze weggaan", fb:"Als je betaalt, weten ze dat je weer betaalt. In bijna alle gevallen blijven de eisen komen."},
+     {t:"Meteen al mijn accounts verwijderen en het aan niemand vertellen", fb:"Logisch dat je in paniek raakt, maar door te verwijderen kan het bewijs verdwijnen dat nodig is om ze te melden. Bewaar bewijs, meld het, en beslis daarna samen met een volwassene over je accounts."}]},
+   {q:"Een vriend vertelt dat dit hem of haar overkomt en smeekt je om het aan niemand te vertellen.", choices:[
+     {t:"Bij diegene blijven, zeggen dat het niet zijn of haar schuld is, en helpen om het een volwassene te vertellen", best:true, fb:"Zo ben je een echte vriend. Als je het geheimhoudt, blijft diegene er alleen mee zitten. Jullie kunnen samen gaan."},
+     {t:"Het geheimhouden, het is zijn of haar zaak", fb:"Dit is te zwaar om alleen te dragen, voor diegene en voor jou. Helpen om steun van een volwassene te krijgen is juist loyaal."},
+     {t:"De afperser een bericht sturen en terug dreigen", fb:"Contact zoeken kan het erger maken. Laat de crimineel over aan het platform en de politie."}]}
+  ]},
+
+{ id:"deepfake", icon:"\u{1F916}", title:"Naaktfoto's, AI en deepfakes", blurb:"Nepbeelden kunnen echte schade doen.",
+  intro:`<p>AI-"uitkleed"-apps en deepfake-tools kunnen van een gewone foto, zelfs een schoolfoto met kleren aan, een nep seksuele foto maken die echt lijkt. Dit gebeurt nu al op scholen.</p><p>Twee dingen om te weten. Eén: een seksuele foto maken of delen van iemand onder de 18, ook een nepfoto, is in veel landen strafbaar en doet veel schade. Het is misbruik, geen grap. Twee: overkomt het jou, dan is het niet jouw schuld, en tools om beelden te laten verwijderen werken ook voor AI-beelden.</p>`,
+  points:["Houd je accounts privé en denk na over wie je foto's kan zien.","Gebruik nooit uitkleed- of face-swap-apps op echte mensen. Ook niet 'voor de grap'.","Krijg je een naaktfoto van iemand anders? Niet doorsturen, niet bewaren, melden en het een volwassene vertellen.","Als je onder de 18 bent en naaktfoto's van jezelf stuurt, loop je echt risico. Op veel plekken kan het zelfs strafbaar zijn, ook als jullie allebei wilden.","Staat er een echte of nepfoto van jou online? Take It Down of de hulplijn van Offlimits (NL) of Child Focus (BE) kunnen helpen om hem te laten verwijderen."],
+  pointsStyle:"checks", pointsTitle:"Weet dit",
+  rule:"Echt of nep: een seksuele foto van iemand onder de 18 maken, vragen, sturen of doorsturen is nooit oké.",
+  scenarios:[
+   {q:"Iemand uit je jaar deelt een met AI gemaakte naaktfoto van een klasgenoot in een groepschat. Mensen lachen.", choices:[
+     {t:"Niet doorsturen of bewaren, het melden, vragen hoe het met de klasgenoot gaat en het een volwassene vertellen", best:true, fb:"Precies goed. Elke keer doorsturen maakt de schade groter. Melden en de klasgenoot steunen is wat helpt."},
+     {t:"Het is nep, dus het maakt niet uit", fb:"Nepbeelden doen echte schade: schaamte, pesten, angst. En ze maken of delen kan strafbaar zijn."},
+     {t:"Het bewaren als bewijs", fb:"Niet bewaren. Zo'n beeld hebben kan strafbaar zijn. Onthoud wie het plaatste, waar en wanneer, en laat volwassenen en het platform het bewijs regelen."}]},
+   {q:"Iemand met wie je iets hebt, vraagt om een naaktfoto en zegt: 'Als je me vertrouwde, deed je het wel.'", choices:[
+     {t:"Nee zeggen. Vertrouwen bewijs je niet met een foto, en druk is een rode vlag", best:true, fb:"Precies. Iemand die je respecteert, accepteert een nee. Relaties gaan uit, telefoons worden gehackt, screenshots blijven voor altijd."},
+     {t:"Er eentje sturen zonder mijn gezicht erop", fb:"Je lichaam, je kamer of een tattoo kunnen laten zien wie je bent, en je hebt er geen controle meer over."},
+     {t:"Er eentje sturen in een app met verdwijnende berichten", fb:"Met screenshots en een tweede telefoon is 'verdwijnen' vrij betekenisloos."}]}
+  ]},
+
+{ id:"consent", icon:"❤️", title:"Gezond of controlerend", blurb:"Online liefde hoort niet als bewaking te voelen.",
+  intro:`<p>Online relaties, vriendschappen en crushes zijn normaal. Maar technologie kan ook gebruikt worden om iemand te controleren. Iemands telefoon checken, 24/7 iemands locatie eisen of boos worden als diegene niet meteen antwoordt, zijn geen tekenen van liefde. Het zijn tekenen van controle.</p>`,
+  points:["Je wachtwoorden eisen of in je telefoon willen kijken.","Altijd willen weten waar je bent.","Boos worden als je niet meteen antwoordt.","Bepalen wie je mag volgen of met wie je mag praten.","Druk zetten om foto's of seksuele dingen."],
+  pointsTitle:"Controlerend gedrag",
+  power:[["Jouw recht","Je mag nee zeggen, en je mag altijd van gedachten veranderen, ook als je eerst ja zei."],["Locatie","Deel je live locatie alleen met mensen aan wie je ook je huissleutel zou geven, en kijk regelmatig met wie je hem deelt."],["Uitstappen","Maak je het uit met iemand die controlerend is? Verander je wachtwoorden en kijk op welke apparaten je nog ingelogd bent."]],
+  rule:"Gezond = vertrouwen, respect en ruimte. Controle die zich voordoet als liefde, blijft controle.",
+  say:["Daar voel ik me niet fijn bij.","Nee is nee.","Ik deel mijn wachtwoorden niet.","Ik antwoord als ik kan."],
+  scenarios:[
+   {q:"Je partner wil dat je je live locatie aan laat staan 'zodat ik weet dat je veilig bent', en wordt boos als je hem uitzet.", choices:[
+     {t:"Dat is controlerend. Ik mag hem uit laten en erover praten met iemand die ik vertrouw", best:true, fb:"Klopt. Om je veiligheid geven betekent niet dat je constant gevolgd moet worden, en boosheid over grenzen is een waarschuwingsteken."},
+     {t:"Hem weer aanzetten, diegene geeft gewoon om me", fb:"Wie om je geeft, respecteert je grenzen. Boos worden als je een grens stelt, gaat over controle."},
+     {t:"Diegene ook volgen, dan is het eerlijk", fb:"Elkaar allebei in de gaten houden is geen gezonde oplossing. Het probleem is de druk zelf."}]}
+  ]},
+
+{ id:"privacy", icon:"\u{1F50D}", title:"Privacy en je digitale sporen", blurb:"Wat vreemden over je te weten kunnen komen.",
+  intro:`<p>Mensen kunnen veel ontdekken uit kleine dingen: het logo van je school, een straatnaambord op een foto, je sporttijden in je stories, een locatietag of de achtergrond van een video. Bij elkaar opgeteld kan dat laten zien waar je bent en wanneer.</p>`,
+  points:["Zet je accounts op privé en kijk wie je volgt.","Zet locatietags en live locatie uit (zoals kaartfuncties in sociale apps).","Plaats stories pas als je ergens weg bent, niet terwijl je er nog bent.","Check de achtergrond van foto's op adressen, schoolnamen en kentekens.","Gebruik een gebruikersnaam die niet je volledige echte naam is.","Zoek elke paar maanden je eigen naam op om te zien wat openbaar is."],
+  pointsStyle:"checks", pointsTitle:"Privacy-checklist",
+  power:[["Later posten","Plaats je vakantie- of feestfoto's later. Niemand hoeft te weten waar je nu bent."],["Volgers opruimen","Verwijder volgers die je niet echt kent. Je bent niemand een publiek verschuldigd."],["Screenshottest","Vraag jezelf voor je iets plaatst: zou ik het oké vinden als dit gescreenshot wordt en mijn hele school of een toekomstige baas het ziet?"]],
+  rule:"Deel dingen, maar niet je locatie, je vaste routine of wie je bent.",
+  scenarios:[
+   {q:"Je wilt voor school een story plaatsen vanaf de bushalte bij je school. Wat is de veiligste versie?", choices:[
+     {t:"Hem later op de dag plaatsen, zonder locatietag en zonder iets waaraan je de school herkent", best:true, fb:"Dat is hem. Zelfde content, veel minder risico."},
+     {t:"Hem nu plaatsen met locatietag, zodat vrienden me kunnen vinden", fb:"Vrienden kunnen je appen. Een tag vertelt iedereen, ook vreemden, waar je bent en wat je vaste routine is."},
+     {t:"Maakt niet uit, mijn account is privé", fb:"Privé helpt, maar ken je echt elke volger? En screenshots gaan ook rond."}]}
+  ]},
+
+{ id:"security", icon:"\u{1F512}", title:"Beveilig je accounts", blurb:"Wachtwoorden, 2FA en gehackt worden.",
+  intro:`<p>Met een gehackt account kunnen ze je vrienden oplichten, je DM's lekken of jou buitensluiten. De meeste hacks zijn helemaal niet slim. Ze gebeuren door hergebruikte wachtwoorden en neppe inlogpagina's.</p>`,
+  points:["Gebruik voor elk account een ander wachtwoord. Een wachtwoordmanager maakt dat makkelijk.","Gebruik lange wachtzinnen: 4 of meer willekeurige woorden.","Zet tweestapsverificatie (2FA) aan, het liefst met een authenticator-app.","Bewaar je herstelcodes op een veilige plek.","Geef nooit een inlogcode die jij kreeg aan iemand anders, ook niet aan 'support' of een vriend.","Check of je e-mailadres in een datalek zat (zie Tools)."],
+  pointsStyle:"checks", pointsTitle:"Beveiligings-checklist",
+  rule:"Unieke wachtwoorden + 2FA + nooit codes delen = 99% van de hacks voorkomen.",
+  scenarios:[
+   {q:"Een vriend stuurt je een DM:", chat:[{who:"je vriend",t:"omg sorry ik heb per ongeluk mijn code naar jouw nummer gestuurd, kun je hem naar mij sturen?? het is dringend"}], choices:[
+     {t:"Niet sturen. Het account van mijn vriend is waarschijnlijk gehackt. Ik check het op een andere manier", best:true, fb:"Klopt. Die code is de sleutel tot JOUW account. Dit is een van de meest gebruikte trucs om accounts over te nemen."},
+     {t:"Sturen, het is mijn vriend", fb:"De 'vriend' is waarschijnlijk een hacker die dat account gebruikt. Als je de code stuurt, geef je je account weg."},
+     {t:"Sturen, en daarna mijn wachtwoord veranderen", fb:"Dan ben je te laat. Ze kunnen hun eigen 2FA aanzetten en jou buitensluiten."}]}
+  ]},
+
+{ id:"scam", icon:"\u{1F4B8}", title:"Oplichting en makkelijk geld", blurb:"Giveaways, geldezels en beleggingshype.",
+  intro:`<p>Oplichters richten zich op tieners omdat ze denken dat je veel online bent en snel geld wilt. Let vooral op aanbiedingen voor "makkelijk geld" waarbij iemand je bankrekening wil gebruiken. Dan word je een <strong>geldezel</strong>. Dat is witwassen, en het kan je jarenlang achtervolgen.</p>`,
+  points:["\"Ik stuur geld via jouw rekening, jij houdt 10%.\"","Crypto- of trading-\"mentoren\" die gegarandeerde winst beloven.","Neppe giveaways van accounts die op die van beroemdheden lijken.","Veel te goedkope sneakers, kaartjes of game-items.","Bijbaantjes waarvoor je eerst moet betalen."],
+  pointsTitle:"Oplichtingspatronen",
+  rule:"Niemand geeft zomaar makkelijk geld weg. Laat nooit iemand je bankrekening, bankpas of ID gebruiken.",
+  scenarios:[
+   {q:"Een account met veel volgers biedt aan:", chat:[{who:"cashflow.kingz",t:"zin in makkelijk geld? 500 voor 5 min. je krijgt gewoon een betaling en stuurt hem door. 100% legaal, doe het elke dag"}], choices:[
+     {t:"Nee. Dat is geldezelen, en dat is strafbaar, ook al zeggen ze dat het legaal is", best:true, fb:"Precies. Je kunt je bankrekening kwijtraken en vervolgd worden. Meld en blokkeer."},
+     {t:"Eén keer doen, wat kan het kwaad", fb:"Eén keer is genoeg om betrokken te zijn bij witwassen, en je bank kan je rekening sluiten."},
+     {t:"Eerst vragen om te bewijzen dat het legaal is", fb:"Alles wat ze sturen, is nep. Hier bestaat geen legale versie van."}]}
+  ]},
+
+{ id:"feed", icon:"\u{1F300}", title:"Je feed en je hoofd", blurb:"Algoritmes, fuiken en extreme content.",
+  intro:`<p>Je feed is gemaakt om je te laten blijven kijken, niet om je een goed gevoel te geven. Hij leert van elke pauze en elke herhaling. Zo kunnen mensen in een fuik belanden: extreme diëten, haat, complotcontent, of influencers die een heel boos wereldbeeld verkopen.</p><p>Niemand is daar immuun voor. Het opmerken is een vaardigheid.</p>`,
+  points:["Gebruik 'niet geïnteresseerd' en ontvolgen om je feed bij te sturen.","Let op hoe je je voelt na het scrollen. Leeg of boos? Dat zegt iets.","Kijk wie wat verkoopt: veel 'mindset'-influencers verkopen cursussen.","Zoek een tweede bron voordat je schokkende beweringen gelooft.","Zet autoplay en meldingen die je niet nodig hebt uit. Houd 's nachts je telefoon buiten je slaapkamer."],
+  pointsStyle:"checks", pointsTitle:"Neem de controle terug",
+  rule:"Jij traint het algoritme, of het algoritme traint jou.",
+  scenarios:[
+   {q:"Je krijgt steeds video's die zeggen dat een bepaalde groep mensen overal de schuld van is, en je bent er een deel van gaan geloven.", choices:[
+     {t:"Een stap terug doen, mijn feed bijsturen, andere bronnen checken en erover praten met iemand die ik vertrouw", best:true, fb:"Dat is moedig. Content die hele groepen de schuld geeft, gebruikt vaak boosheid om mensen te pakken. Erover praten helpt."},
+     {t:"Meer kijken zodat ik het helemaal snap", fb:"Het algoritme geeft je graag meer van hetzelfde. Zo werkt een fuik."},
+     {t:"Het delen zodat anderen de waarheid weten", fb:"Check voordat je deelt. Haat of onzin verspreiden kan echte mensen pijn doen."}]}
+  ]},
+
+{ id:"friend", icon:"\u{1F9E1}", title:"Steun je vriend", blurb:"Wat je doet als iemand het jou vertelt.",
+  intro:`<p>Tieners vertellen het meestal eerst aan een vriend, en pas later aan een volwassene. Dus misschien komt er op een dag iemand naar jou toe. Hoe jij dan reageert, maakt veel uit.</p>`,
+  points:["<strong>Luister</strong> zonder te oordelen. Zeg niet \"waarom deed je dat nou?\"","<strong>Geloof</strong> diegene en zeg dat het niet zijn of haar schuld is.","<strong>Deel</strong> het verhaal of de beelden niet met anderen.","<strong>Help om het te vertellen</strong> aan een volwassene, en bied aan om mee te gaan.","<strong>Is diegene in gevaar?</strong> Vertel het dan aan een volwassene, ook als diegene vroeg om dat niet te doen. Dat is juist een goede vriend zijn."],
+  pointsStyle:"checks", pointsTitle:"Zo help je",
+  say:["Fijn dat je het me vertelt.","Dit is niet jouw schuld.","Je staat er niet alleen voor.","Zal ik meegaan als je het iemand vertelt?"],
+  rule:"Een goede vriend luistert, gelooft je en helpt om steun te krijgen. Sommige geheimen zijn te zwaar om te bewaren.",
+  scenarios:[
+   {q:"Je vriendin laat berichten zien van een oudere man die om foto's vraagt. Ze zegt: 'Het is prima, ik kan het wel aan.'", choices:[
+     {t:"Zeggen dat ik me zorgen maak, dat het niet haar schuld is, en helpen om met een volwassene te praten", best:true, fb:"Dat is lief en dapper. 'Ik kan het wel aan' zeggen mensen vaak als ze er al diep in zitten."},
+     {t:"Haar keuze respecteren en niets zeggen", fb:"Vrienden respecteren is belangrijk, maar een volwassene die een tiener om foto's vraagt, is een groot risico. Hulp zoeken is juist respect."},
+     {t:"De screenshots online zetten om hem te ontmaskeren", fb:"Dan kan je vriendin ook in beeld komen en kan een onderzoek mislukken. Ga naar een volwassene en meld het."}]}
+  ]},
+
+{ id:"plan", icon:"\u{1F9ED}", title:"Als het misgaat", blurb:"Je actieplan voor elke online noodsituatie.",
+  intro:`<p>Wat er ook gebeurde, een gedeelde foto, een gehackt account, bedreigingen, iemand die je ontmoette en toch iemand anders bleek: de stappen zijn bijna altijd hetzelfde. En de belangrijkste is: je hoeft dit niet alleen op te lossen.</p>`,
+  points:["<strong>Pauze.</strong> Niet reageren, niet betalen, niets sturen.","<strong>Bewaar bewijs.</strong> Screenshots van chats, gebruikersnamen, links en data. Geen intieme beelden.","<strong>Beveilig.</strong> Verander wachtwoorden, zet 2FA aan, log andere apparaten uit.","<strong>Meld.</strong> Bij het platform, dan bij de politie of een hulplijn als Offlimits (NL) of Child Focus (BE).","<strong>Laat verwijderen.</strong> Take It Down voor beelden.","<strong>Vertel het iemand.</strong> Een ouder, leraar, vertrouwenspersoon op school of een gratis hulplijn."],
+  pointsStyle:"checks", pointsTitle:"Het plan",
+  rule:"Pauze. Bewaar. Beveilig. Meld. Verwijder. Vertel.",
+  extra:`<p>Bang dat een volwassene overdreven reageert of je telefoon afpakt? Die angst is echt. Je kunt beginnen bij een hulplijn, die is gratis en anoniem. Of je zegt eerst tegen de volwassene: "Ik heb hulp nodig, en ik wil dat je rustig blijft." <a href="help.html">Alle hulpmogelijkheden</a>.</p>`,
+  scenarios:[
+   {q:"Welke stap komt vóór het blokkeren van iemand die je bedreigt?", choices:[
+     {t:"Bewijs bewaren: screenshots van de chat en het profiel", best:true, fb:"Klopt. Na het blokkeren kan de chat verdwijnen, en een melding is sterker met bewijs."},
+     {t:"Nog één laatste bericht sturen", fb:"Niet nodig. Elke reactie geeft ze iets om mee te werken."},
+     {t:"De app verwijderen", fb:"Eerst bewijs bewaren en melden. Verwijderen kan altijd nog."}]}
+  ]}
+]};
+</script>
+<!--QUEST-->

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Talk para adolescentes (desde 13) - Trickspotter</title>
+<meta name="description" content="Sextorsión, deepfakes, manipulación, estafas y privacidad, explicados sin sermones. Con situaciones reales para practicar y un plan por si algo sale mal.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://trickspotter.org/es/teens.html">
+<link rel="alternate" hreflang="en" href="https://trickspotter.org/teens.html">
+<link rel="alternate" hreflang="nl" href="https://trickspotter.org/nl/teens.html">
+<link rel="alternate" hreflang="de" href="https://trickspotter.org/de/teens.html">
+<link rel="alternate" hreflang="fr" href="https://trickspotter.org/fr/teens.html">
+<link rel="alternate" hreflang="es" href="https://trickspotter.org/es/teens.html">
+<link rel="alternate" hreflang="x-default" href="https://trickspotter.org/teens.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Real Talk para adolescentes (desde 13) - Trickspotter">
+<meta property="og:description" content="Sextorsión, deepfakes, manipulación, estafas y privacidad, explicados sin sermones. Con situaciones reales para practicar y un plan por si algo sale mal.">
+<meta property="og:url" content="https://trickspotter.org/es/teens.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="teen">
+<a class="skip" href="#main">Ir al contenido</a>
+<div class="beta" role="note"><span><strong>BETA</strong> Este sitio aún se está probando y revisando. ¿Ves un error? Avísanos.</span><nav class="langs" aria-label="Idioma"><a href="../teens.html" hreflang="en" lang="en">EN</a> <a href="../nl/teens.html" hreflang="nl" lang="nl">NL</a> <a href="../de/teens.html" hreflang="de" lang="de">DE</a> <a href="../fr/teens.html" hreflang="fr" lang="fr">FR</a> <a href="../es/teens.html" hreflang="es" lang="es" aria-current="true">ES</a></nav></div>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html">Trickspotter</a>
+  <nav class="nav" aria-label="Menú principal">
+    <a href="kids.html">Niños 9-12</a><a href="teens.html" aria-current="page">Adolescentes 13+</a><a href="parents.html">Familias</a><a href="teachers.html">Docentes</a><a href="tools.html">Herramientas</a><a href="help.html">Ayuda</a>
+  </nav>
+  <a class="exit" href="#" data-exit>Salida rápida</a>
+</div></header>
+
+<main id="main">
+  <section id="mapwrap">
+    <span class="tag">Real Talk · desde 13 años</span>
+    <h1>En internet, pero <span class="hl">sin ser ingenuo</span>.</h1>
+    <p class="lead">Sin sermones ni "deja ya el móvil". Vas a estar en internet igualmente, así que aquí tienes cómo funciona de verdad la manipulación, cómo protegerte a ti y a tus amigos, y qué hacer exactamente si algo sale mal. 10 temas, cada uno con situaciones reales para practicar.</p>
+    <div class="card" style="margin:16px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>Progreso</strong><span id="count" class="muted"></span></div>
+      <div class="progressbar"><span id="bar"></span></div>
+      <div class="badges" id="badges"></div>
+      <p class="muted" style="margin:0;font-size:.85rem">Se guarda solo en este dispositivo. <button class="btn alt small" id="reset">Reiniciar</button></p>
+    </div>
+    <div class="grid" id="map"></div>
+  </section>
+
+  <section id="level" class="hidden"></section>
+
+  <section id="cert" class="hidden">
+    <div class="card center">
+      <h2 style="margin-top:0">&#x2705; Los 10 temas completados</h2>
+      <p>Ahora sabes más sobre manipulación en internet que la mayoría de los adultos. Haz dos cosas con eso: revisa hoy tus ajustes de privacidad y sé la persona a la que otros pueden acudir cuando algo sale mal.</p>
+      <button class="btn" id="printcert">Imprimir un resumen</button>
+    </div>
+  </section>
+
+  <section class="helpstrip">
+    <h2 style="margin-top:0">¿Estás en un apuro ahora mismo?</h2>
+    <p>¿Alguien te amenaza, se ha filtrado una foto o todo te supera? No eres el primero y no estás solo. <strong>No pagues, no envíes nada más, cuéntaselo a alguien.</strong> España: ANAR <strong>900 20 20 10</strong> (24 h) o INCIBE <strong>017</strong>. <a href="help.html">Más ayuda</a>.</p>
+  </section>
+</main>
+<footer>Gratis, sin anuncios, sin rastreo. Hecho por voluntarios. <a href="about.html">Sobre este sitio</a><br><span class="credit">Una iniciativa del equipo de Farel Jasin Abba · Código abierto en <a href="https://github.com/freedomappsprivacy/trickspotter" rel="noopener">GitHub</a></span></footer>
+<script src="../assets/common.js"></script>
+<script>
+"use strict";
+window.TRACK = { id:"teens", word:t("topic"), levels:[
+{ id:"manip", icon:"\u{1F3AD}", title:"Cómo funciona la manipulación", blurb:"El grooming no se parece a lo que imaginas.",
+  intro:`<p>Olvida la imagen del desconocido siniestro. Quienes se aprovechan de adolescentes por internet suelen parecer de lo más normales: una cuenta maja de tu edad, un gamer mayor y simpático, alguien que te "entiende", a veces incluso alguien de tu instituto o de tu entorno. También puede ser otro adolescente.</p><p>El patrón importa más que la persona. Suele avanzar en pasitos, cada uno solo un poco más allá que el anterior, para que nada parezca un gran salto.</p>`,
+  points:["<strong>Cercanía rápida:</strong> atención constante, halagos, \"nunca había conectado así con nadie\".","<strong>Nosotros contra el resto:</strong> \"tus amigos y tus padres no te entienden como yo\".","<strong>Secretismo:</strong> esconder la relación, borrar chats.","<strong>Cambiar de plataforma:</strong> de un juego o una app pública a chats privados, que desaparecen o cifrados.","<strong>Tantear límites:</strong> bromas sexuales, \"verdad o reto\", pequeñas peticiones que van creciendo.","<strong>Culpa y amenazas</strong> cuando te alejas."],
+  pointsTitle:"El patrón",
+  rule:"Fíjate en el patrón, no solo en la persona. Secretismo más presión = te alejas y hablas con alguien.",
+  power:[["Prueba del instinto","¿Te parecería bien que un adulto de confianza leyera este chat? Si no, pregúntate por qué esa persona hace que lo sientas así."],["Frena","La presión para decidir rápido es una táctica. Una buena persona puede esperar."],["Segunda opinión","Enseña el chat a un amigo o a un adulto. Desde fuera, la manipulación se ve más fácil."]],
+  scenarios:[
+   {q:"Llevas dos semanas hablando con alguien. Tiene 16 años, es gracioso y le gustas mucho.", chat:[{who:"Leo",t:"en serio eres la única persona con la que puedo hablar. tus amigos parecen un poco falsos la verdad. mejor que lo nuestro sea secreto, la gente lo estropearía"}], choices:[
+     {t:"Señales de alerta: aislarme de mis amigos y presionar para guardar el secreto. Me alejo y se lo cuento a alguien de confianza", best:true, fb:"Exacto. Aislamiento más secretismo es el corazón del grooming. El interés de verdad no necesita esconderse ni separarte de tus amigos."},
+     {t:"Es romántico que quiera que sea solo cosa nuestra", fb:"Puede parecerlo. Esa es justo la idea. Una relación sana no tiene que esconderse de toda la gente de tu vida."},
+     {t:"Pedirle una videollamada para que demuestre que tiene 16", fb:"Un vídeo se puede falsear o grabar antes, y además lleva todo a un sitio aún más privado. La señal de alerta es el comportamiento, tenga la edad que tenga."}]}
+  ]},
+
+{ id:"sext", icon:"\u{1F6A8}", title:"Sextorsión", blurb:"La estafa contra adolescentes que más rápido crece.",
+  intro:`<p>La sextorsión es chantaje: alguien consigue (o falsifica) una imagen sexual tuya y amenaza con difundirla si no pagas o no envías más. A menudo va contra chicos adolescentes, y suelen estar detrás criminales organizados con perfiles falsos de chicas o chicos atractivos.</p><p>Suele ir muy rápido, a veces en menos de una hora: mensaje de ligoteo, todo se acelera, envían primero una "foto", piden una a cambio y enseguida pasan a las amenazas y a pedir dinero o tarjetas regalo. Muchas veces hacen captura de tu lista de seguidores para que la amenaza parezca real.</p><p>Si te pasa: <strong>es un delito contra ti</strong>. Eres la víctima, no alguien que ha hecho algo mal. Tiene solución, y mucha gente sale adelante.</p>`,
+  points:["<strong>No pagues.</strong> Pagar casi nunca hace que paren. Normalmente lleva a más exigencias.","<strong>Deja de responder.</strong> No negocies ni envíes nada más.","<strong>Guarda pruebas:</strong> capturas del chat, de su perfil y de su nombre de usuario. No guardes las imágenes ni hagas capturas de ellas.","<strong>Denuncia</strong> la cuenta en la plataforma. Bloquea después de guardar las pruebas.","<strong>Cuéntaselo hoy a un adulto de confianza.</strong> Después, denuncia ante la policía. El 017 de INCIBE y la Fundación ANAR te ayudan con los pasos.","<strong>Bloquea las imágenes</strong> con Take It Down (funciona en todo el mundo con imágenes hechas cuando tenías menos de 18 años)."],
+  pointsStyle:"checks", pointsTitle:"Si te pasa: el plan",
+  rule:"No pagues. No envíes más. No te lo comas solo. Cuéntaselo hoy a alguien.",
+  extra:`<div class="box">¿Sientes que no puedes con esto o que no hay salida? Ese sentimiento es real, pero pasará. Por favor, contacta ahora con alguien: una línea de ayuda, tu madre o tu padre, cualquier adulto de confianza. ¿Piensas en el suicidio? En España llama al <strong>024</strong>, a cualquier hora. <a href="help.html">Todas las líneas de ayuda</a>.</div>`,
+  scenarios:[
+   {q:"Seguiste de vuelta a alguien que parecía majo. Diez minutos después:", chat:[{who:"emma.xo",t:"yo te mandé la mía, ahora tú \u{1F60F}"},{you:true,t:"nah paso"},{who:"emma.xo",t:"jaja vale. tengo capturas de tus seguidores. paga 200 o les mando tus 'fotos' a todos. tienes 1 hora"}], choices:[
+     {t:"No pagar ni responder, hacer capturas del chat y del perfil, denunciar y contárselo ahora a un adulto", best:true, fb:"Esa es la jugada correcta. La cuenta atrás es presión para que no pienses. Ojo: puede que ni siquiera tengan una imagen real, pero el plan es el mismo en los dos casos."},
+     {t:"Pagar un poco para que se vayan", fb:"Pagar les dice que volverás a pagar. En casi todos los casos las exigencias siguen."},
+     {t:"Borrar todas mis cuentas ya y no contárselo a nadie", fb:"Es normal entrar en pánico, pero borrar puede eliminar las pruebas que hacen falta para denunciar. Guarda pruebas, denuncia y luego decide sobre tus cuentas con un adulto."}]},
+   {q:"Un amigo te cuenta que le está pasando esto y te suplica que no se lo digas a nadie.", choices:[
+     {t:"Quedarme a su lado, decirle que no es culpa suya y ayudarle a contárselo a un adulto de confianza", best:true, fb:"Eso es ser un amigo de verdad. Guardar el secreto le deja solo con esto. Podéis ir juntos."},
+     {t:"Guardar el secreto, es asunto suyo", fb:"Esto es demasiado pesado para cargarlo solo, para él y para ti. Ayudarle a conseguir el apoyo de un adulto es lo leal."},
+     {t:"Escribir al chantajista y amenazarle yo", fb:"Entrar en contacto puede empeorar las cosas. Deja al criminal en manos de las plataformas y la policía."}]}
+  ]},
+
+{ id:"deepfake", icon:"\u{1F916}", title:"Nudes, IA y deepfakes", blurb:"Las imágenes falsas pueden hacer daño real.",
+  intro:`<p>Las apps de IA para "desnudar" y las herramientas de deepfake pueden convertir una foto normal, incluso una foto de clase con ropa, en una imagen sexual falsa que parece real. Ya está pasando en institutos.</p><p>Dos cosas que debes saber. Primero: crear o compartir una imagen sexual de alguien menor de 18 años, aunque sea falsa, es ilegal en muchos países y hace mucho daño. Es abuso, no una broma. Segundo: si te pasa a ti, no es culpa tuya, y las herramientas para eliminar imágenes también funcionan con imágenes hechas con IA.</p>`,
+  points:["Mantén tus cuentas en privado y piensa en quién puede ver tus fotos.","No uses nunca apps para desnudar o cambiar caras con personas reales. Ni siquiera 'de broma'.","¿Te llega un desnudo de otra persona? No lo reenvíes, no lo guardes, denúncialo y cuéntaselo a un adulto.","Enviar desnudos tuyos siendo menor de 18 te pone en riesgo de verdad, y en muchos sitios puede considerarse un delito, aunque fuera consentido.","¿Hay una imagen real o falsa tuya circulando? Take It Down o el 017 de INCIBE pueden ayudarte a eliminarla."],
+  pointsStyle:"checks", pointsTitle:"Tienes que saber esto",
+  rule:"Real o falsa, una imagen sexual de alguien menor de 18 nunca se crea, se pide, se envía ni se reenvía.",
+  scenarios:[
+   {q:"Alguien de tu curso comparte en un grupo un desnudo hecho con IA de una compañera. La gente se ríe.", choices:[
+     {t:"No reenviarlo ni guardarlo, denunciarlo, preguntar a la compañera cómo está y contárselo a un adulto de confianza", best:true, fb:"Justo eso. Cada reenvío multiplica el daño. Denunciar y apoyar a la persona afectada es lo que ayuda."},
+     {t:"Es falso, así que da igual", fb:"Las imágenes falsas hacen daño real: vergüenza, acoso, ansiedad. Y crearlas o compartirlas puede ser ilegal."},
+     {t:"Guardarlo como prueba", fb:"No lo guardes. Tenerlo puede ser ilegal. Apunta quién lo subió, dónde y cuándo, y deja que los adultos y las plataformas se ocupen de las pruebas."}]},
+   {q:"La persona con la que sales te pide un desnudo y te dice: 'Si confiaras en mí, lo harías'.", choices:[
+     {t:"Decir que no. La confianza no se demuestra con una foto, y la presión es una señal de alerta", best:true, fb:"Exacto. Quien te respeta acepta un no. Las relaciones se acaban, los móviles se hackean y las capturas son para siempre."},
+     {t:"Enviar una sin que se me vea la cara", fb:"El cuerpo, la habitación o un tatuaje pueden identificarte igualmente, y ya no tienes el control."},
+     {t:"Enviarla por una app de mensajes que desaparecen", fb:"Con capturas y un segundo móvil, 'desaparecer' no significa gran cosa."}]}
+  ]},
+
+{ id:"consent", icon:"❤️", title:"Sano o controlador", blurb:"El amor por internet no debería parecer vigilancia.",
+  intro:`<p>Las relaciones, amistades y crushes por internet son normales. Pero la tecnología también se puede usar para controlar a alguien. Mirarle el móvil a alguien, exigirle la ubicación las 24 horas o enfadarse si no contesta al instante no son señales de amor. Son señales de control.</p>`,
+  points:["Exigirte tus contraseñas o querer ver tu móvil.","Querer saber siempre dónde estás.","Enfadarse si no contestas al momento.","Decirte a quién puedes seguir o con quién puedes hablar.","Presionarte para conseguir fotos o cosas sexuales."],
+  pointsTitle:"Comportamientos controladores",
+  power:[["Tu derecho","Puedes decir que no, y puedes cambiar de opinión cuando quieras, aunque antes dijeras que sí."],["Ubicación","Comparte tu ubicación en tiempo real solo con gente a la que darías las llaves de tu casa, y revísalo a menudo."],["Salida","¿Cortas con alguien controlador? Cambia tus contraseñas y mira en qué dispositivos sigues con la sesión iniciada."]],
+  rule:"Sano = confianza, respeto y espacio. El control disfrazado de amor sigue siendo control.",
+  say:["No me siento cómodo con eso.","No es no.","No comparto mis contraseñas.","Contestaré cuando pueda."],
+  scenarios:[
+   {q:"Tu pareja quiere que dejes activada la ubicación en tiempo real 'para saber que estás bien', y se enfada cuando la quitas.", choices:[
+     {t:"Eso es controlador. Puedo dejarla desactivada y hablarlo con alguien de confianza", best:true, fb:"Correcto. Preocuparse por tu seguridad no exige seguirte todo el rato, y enfadarse por tus límites es una señal de alerta."},
+     {t:"Volver a activarla, solo se preocupa por mí", fb:"Quien se preocupa respeta los límites. Enfadarse cuando pones uno tiene que ver con el control."},
+     {t:"Seguir yo también su ubicación para que sea justo", fb:"Vigilarse mutuamente no es una solución sana. El problema es la presión en sí."}]}
+  ]},
+
+{ id:"privacy", icon:"\u{1F50D}", title:"Privacidad y tu huella", blurb:"Lo que los desconocidos pueden averiguar de ti.",
+  intro:`<p>Se puede averiguar mucho con detalles pequeños: el logo de tu instituto, el nombre de una calle en una foto, tus horarios de entreno en tus stories, una etiqueta de ubicación o el fondo de un vídeo. Todo junto puede mostrar dónde estás y cuándo.</p>`,
+  points:["Pon tus cuentas en privado y revisa quién te sigue.","Desactiva las etiquetas de ubicación y la ubicación en tiempo real (como los mapas de las apps sociales).","Sube las stories cuando ya te hayas ido de un sitio, no mientras estás allí.","Revisa el fondo de las fotos: direcciones, nombres de colegios, matrículas.","Usa un nombre de usuario distinto de tu nombre completo real.","Busca tu propio nombre cada pocos meses para ver qué es público."],
+  pointsStyle:"checks", pointsTitle:"Lista de privacidad",
+  power:[["Sube más tarde","Publica las fotos de vacaciones o de fiesta más tarde. Nadie necesita saber dónde estás ahora mismo."],["Limpia seguidores","Elimina a los seguidores que no conoces de verdad. No le debes público a nadie."],["Prueba de la captura","Antes de subir algo: ¿me parecería bien que le hicieran captura y lo viera todo mi instituto, o un futuro jefe?"]],
+  rule:"Comparte cosas, no tu ubicación, tu rutina ni quién eres.",
+  scenarios:[
+   {q:"Quieres subir una story desde la parada del bus junto a tu instituto antes de clase. ¿Cuál es la versión más segura?", choices:[
+     {t:"Subirla más tarde, sin etiqueta de ubicación y sin nada que muestre el instituto", best:true, fb:"Eso es. Mismo contenido, mucho menos riesgo."},
+     {t:"Subirla ya con la ubicación para que mis amigos me encuentren", fb:"Tus amigos te pueden escribir. Una etiqueta le dice a todo el mundo, desconocidos incluidos, dónde estás y cuál es tu rutina."},
+     {t:"Da igual, mi cuenta es privada", fb:"Privada ayuda, pero ¿conoces de verdad a cada seguidor? Y las capturas también viajan."}]}
+  ]},
+
+{ id:"security", icon:"\u{1F512}", title:"Blinda tus cuentas", blurb:"Contraseñas, verificación en dos pasos y hackeos.",
+  intro:`<p>Una cuenta hackeada se puede usar para estafar a tus amigos, filtrar tus mensajes privados o dejarte fuera. La mayoría de los hackeos no son nada sofisticados. Pasan por contraseñas repetidas y páginas de inicio de sesión falsas.</p>`,
+  points:["Usa una contraseña distinta para cada cuenta. Un gestor de contraseñas lo hace fácil.","Usa frases de contraseña largas: 4 palabras al azar o más.","Activa la verificación en dos pasos (2FA), mejor con una app de autenticación.","Guarda los códigos de recuperación en un sitio seguro.","Nunca des a nadie un código de inicio de sesión que te llegue, ni al 'soporte' ni a un amigo.","Comprueba si tu correo ha salido en una filtración de datos (mira Herramientas)."],
+  pointsStyle:"checks", pointsTitle:"Lista de seguridad",
+  rule:"Contraseñas únicas + 2FA + nunca compartir códigos = el 99% de los hackeos evitados.",
+  scenarios:[
+   {q:"Una amiga te escribe:", chat:[{who:"tu amiga",t:"dios perdona te he mandado mi código a tu número sin querer, me lo pasas?? es urgente"}], choices:[
+     {t:"No se lo mando. Seguramente le han hackeado la cuenta. Lo compruebo con ella de otra forma", best:true, fb:"Correcto. Ese código es la llave de TU cuenta. Es uno de los trucos más comunes para robar cuentas."},
+     {t:"Se lo mando, es mi amiga", fb:"La 'amiga' probablemente es un hacker usando su cuenta. Si mandas el código, entregas tu cuenta."},
+     {t:"Se lo mando y luego cambio mi contraseña", fb:"Para entonces ya es tarde. Pueden activar su propia 2FA y dejarte fuera."}]}
+  ]},
+
+{ id:"scam", icon:"\u{1F4B8}", title:"Estafas y dinero fácil", blurb:"Sorteos falsos, mulas de dinero y promesas de inversión.",
+  intro:`<p>Los estafadores van a por adolescentes porque creen que estás mucho en internet y quieres dinero rápido. Ten especial cuidado con las ofertas de "dinero fácil" en las que alguien quiere usar tu cuenta bancaria. Eso se llama ser una <strong>mula de dinero</strong>, es blanqueo de capitales y te puede perseguir durante años.</p>`,
+  points:["\"Paso dinero por tu cuenta y te quedas el 10%.\"","\"Mentores\" de cripto o trading que prometen ganancias seguras.","Sorteos falsos de cuentas que imitan a famosos.","Zapatillas, entradas u objetos de juegos demasiado baratos.","Ofertas de trabajo en las que primero tienes que pagar."],
+  pointsTitle:"Patrones de estafa",
+  rule:"Nadie regala dinero fácil. No dejes nunca que nadie use tu cuenta bancaria, tu tarjeta o tu DNI.",
+  scenarios:[
+   {q:"Una cuenta con muchos seguidores te ofrece:", chat:[{who:"cashflow.kingz",t:"quieres dinero fácil? 500 por 5 min. solo recibes un pago y lo reenvías. 100% legal, lo hago todo el rato"}], choices:[
+     {t:"No. Eso es ser una mula de dinero, y es delito aunque digan que es legal", best:true, fb:"Exacto. Podrías perder tu cuenta bancaria y enfrentarte a una denuncia. Denuncia y bloquea."},
+     {t:"Hacerlo una vez, qué puede pasar", fb:"Con una vez basta para estar implicado en blanqueo, y tu banco te puede cerrar la cuenta."},
+     {t:"Pedirles primero que demuestren que es legal", fb:"Todo lo que te manden será falso. No existe una versión legal de esto."}]}
+  ]},
+
+{ id:"feed", icon:"\u{1F300}", title:"Tu feed y tu cabeza", blurb:"Algoritmos, madrigueras y contenido extremo.",
+  intro:`<p>Tu feed está hecho para que sigas mirando, no para que te sientas bien. Aprende de cada pausa y cada repetición. Así puede meter a la gente en madrigueras: dietas extremas, odio, conspiraciones o influencers que venden una visión del mundo llena de rabia.</p><p>Nadie es inmune a esto. Darse cuenta es una habilidad.</p>`,
+  points:["Usa 'no me interesa' y deja de seguir para reentrenar tu feed.","Fíjate en cómo te sientes después de hacer scroll. ¿Vacío o enfadado? Eso dice algo.","Mira quién vende qué: muchos influencers de 'mentalidad' venden cursos.","Busca una segunda fuente antes de creerte algo impactante.","Quita la reproducción automática y las notificaciones que no necesitas. Por la noche, el móvil fuera del cuarto."],
+  pointsStyle:"checks", pointsTitle:"Recupera el control",
+  rule:"O entrenas tú al algoritmo, o él te entrena a ti.",
+  scenarios:[
+   {q:"Te salen todo el rato vídeos que dicen que cierto grupo de personas tiene la culpa de todo, y empiezas a creerte parte.", choices:[
+     {t:"Dar un paso atrás, reentrenar mi feed, buscar otras fuentes y hablarlo con alguien de confianza", best:true, fb:"Eso tiene mérito. El contenido que culpa a grupos enteros suele usar la rabia para enganchar. Hablarlo ayuda."},
+     {t:"Ver más para entenderlo del todo", fb:"El algoritmo te dará encantado más de lo mismo. Así funcionan las madrigueras."},
+     {t:"Compartirlo para que otros sepan la verdad", fb:"Comprueba antes de compartir. Difundir odio o bulos puede hacer daño a personas reales."}]}
+  ]},
+
+{ id:"friend", icon:"\u{1F9E1}", title:"Apoya a tus amigos", blurb:"Qué hacer cuando alguien te lo cuenta a ti.",
+  intro:`<p>Los adolescentes suelen contárselo antes a un amigo que a un adulto. Así que un día puede que alguien acuda a ti. Cómo reacciones importa mucho.</p>`,
+  points:["<strong>Escucha</strong> sin juzgar. No digas \"¿por qué hiciste eso?\"","<strong>Créele</strong> y dile que no es culpa suya.","<strong>No compartas</strong> su historia ni ninguna imagen con nadie.","<strong>Ayúdale a contarlo</strong> a un adulto y ofrécete a acompañarle.","<strong>Si está en peligro,</strong> díselo a un adulto aunque te haya pedido que no. Eso es ser buen amigo."],
+  pointsStyle:"checks", pointsTitle:"Cómo ayudar",
+  say:["Gracias por contármelo.","No es culpa tuya.","No estás solo en esto.","¿Quieres que te acompañe a contárselo a alguien?"],
+  rule:"Un buen amigo escucha, cree y ayuda a conseguir apoyo. Algunos secretos pesan demasiado para guardarlos.",
+  scenarios:[
+   {q:"Tu amiga te enseña mensajes de un tío mayor que le pide fotos. Ella dice: 'Tranqui, lo tengo controlado'.", choices:[
+     {t:"Decirle que me preocupa, que no es culpa suya, y ayudarla a hablar con un adulto", best:true, fb:"Eso es cuidar y ser valiente. 'Lo tengo controlado' es justo lo que se suele decir cuando ya estás muy metido."},
+     {t:"Respetar su decisión y no decir nada", fb:"Respetar a tus amigos es importante, pero un adulto que pide fotos a una adolescente es un riesgo serio. Buscar ayuda es respeto."},
+     {t:"Publicar las capturas para dejarlo en evidencia", fb:"Eso también puede exponer a tu amiga y estropear una investigación. Acude a un adulto y denúncialo."}]}
+  ]},
+
+{ id:"plan", icon:"\u{1F9ED}", title:"Cuando algo sale mal", blurb:"Tu plan de acción para cualquier emergencia online.",
+  intro:`<p>Pase lo que pase, una imagen compartida, una cuenta hackeada, amenazas, alguien a quien conociste y resultó ser otra persona, los pasos son casi siempre los mismos. Y el más importante es este: no tienes que arreglarlo solo.</p>`,
+  points:["<strong>Pausa.</strong> No respondas, no pagues, no envíes nada.","<strong>Guarda pruebas.</strong> Capturas de chats, nombres de usuario, enlaces y fechas. Nada de imágenes íntimas.","<strong>Protege.</strong> Cambia contraseñas, activa la 2FA, cierra sesión en otros dispositivos.","<strong>Denuncia.</strong> En la plataforma, y después ante la policía o con ayuda del 017.","<strong>Elimina.</strong> Take It Down para las imágenes.","<strong>Cuéntalo.</strong> A tu madre, tu padre, un profe, el orientador o una línea de ayuda gratuita."],
+  pointsStyle:"checks", pointsTitle:"El plan",
+  rule:"Pausa. Pruebas. Protege. Denuncia. Elimina. Cuéntalo.",
+  extra:`<p>¿Te da miedo que un adulto exagere o te quite el móvil? Es un miedo real. Puedes empezar por una línea de ayuda, que es gratis y confidencial. O decirle primero al adulto: "Necesito ayuda, y necesito que mantengas la calma." <a href="help.html">Todas las opciones de ayuda</a>.</p>`,
+  scenarios:[
+   {q:"¿Qué paso va antes de bloquear a alguien que te amenaza?", choices:[
+     {t:"Guardar pruebas: capturas del chat y de su perfil", best:true, fb:"Correcto. Después de bloquear, el chat puede desaparecer, y una denuncia con pruebas tiene más fuerza."},
+     {t:"Mandarle un último mensaje", fb:"No hace falta. Cualquier respuesta le da algo con lo que trabajar."},
+     {t:"Borrar la app", fb:"Primero guarda pruebas y denuncia. Borrar siempre puedes hacerlo después."}]}
+  ]}
+]};
+</script>
+<script src="../assets/quest.js"></script>
+</body>
+</html>

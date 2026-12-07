@@ -1,0 +1,199 @@
+TITLE: Kids Quest (ages 9 to 12) - {{BRAND}}
+DESC: A free game for kids aged 9 to 12: learn to spot online tricksters, protect your pictures and know what to do if something feels wrong.
+BODY: 
+FOOTER: Free, no ads, no tracking. Made by volunteers. <a href="about.html">About this site</a>
+---
+<main id="main">
+  <section id="mapwrap">
+    <div class="lhero">
+      <div class="hero-art" style="flex:0 0 auto"></div>
+      <div style="flex:1 1 300px">
+        <span class="tag">Kids Quest · ages 9 to 12</span>
+        <h1>Become a <span class="hl">Trickspotter</span></h1>
+        <p class="lead">Hi, I'm Pip! The internet is full of fun stuff. It also has a few tricksters. Finish all 9 levels, earn your badges and get your hero certificate. Pick any level you like.</p>
+      </div>
+    </div>
+    <div class="card" style="margin:16px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>Your badges</strong><span id="count" class="muted"></span></div>
+      <div class="progressbar"><span id="bar"></span></div>
+      <div class="badges" id="badges"></div>
+      <p class="muted" style="margin:0;font-size:.85rem">Your badges are saved only on this device. <button class="btn alt small" id="reset">Start over</button></p>
+    </div>
+    <div class="grid" id="map"></div>
+  </section>
+
+  <section id="level" class="hidden"></section>
+
+  <section id="cert" class="hidden">
+    <div class="cert">
+      <h2>&#x1F3C5; Hero Certificate</h2>
+      <p>This shows that</p>
+      <p><input aria-label="Type your first name" placeholder="your first name"></p>
+      <p>finished all 9 levels of <strong>Trickspotter</strong> Kids Quest and knows how to spot tricksters, protect their pictures and ask for help.</p>
+      <p style="font-size:2rem">&#x1F6E1;&#xFE0F; &#x1F989; &#x2B50;</p>
+      <p style="font-size:.85rem">Your name is not saved or sent anywhere.</p>
+      <button class="btn" id="printcert">Print my certificate</button>
+    </div>
+  </section>
+
+  <section class="helpstrip">
+    <h2 style="margin-top:0">Something feels wrong right now?</h2>
+    <p>Tell a grown-up you trust. You will not be in trouble. You can also call a children's helpline for free. <a href="help.html">Find help here</a>.</p>
+  </section>
+</main>
+---
+<script>
+"use strict";
+document.querySelector(".hero-art").innerHTML = ART.pip;
+
+window.TRACK = { id:"kids", word:t("level"), levels:[
+{ id:"team", icon:"\u{1F91D}", art:"team", title:"Build your Safety Team", blurb:"The grown-ups who have your back.",
+  intro:`<p>Every hero has a team. Your Safety Team is a group of grown-ups you trust, who you can go to when something online (or offline) feels weird, scary or confusing.</p><p>Try this: hold up your hand. Each finger is one trusted grown-up. Can you name five?</p>`,
+  extra:`<div class="box"><strong>My Safety Hand</strong> <span class="muted">(just for you, nothing is saved)</span><div class="hand" style="margin-top:8px">
+    <div><label>Thumb</label><input placeholder="e.g. Mum or Dad"></div><div><label>Pointer finger</label><input placeholder="e.g. Grandma"></div><div><label>Middle finger</label><input placeholder="e.g. my teacher"></div><div><label>Ring finger</label><input placeholder="e.g. my aunt"></div><div><label>Little finger</label><input placeholder="e.g. school counsellor"></div></div>
+    <p class="muted" style="margin-bottom:0">Tip: pick grown-ups from different places, like home, school and family. If one is not there, you still have four more.</p></div>
+    <h3>Listen to your "uh-oh" feeling</h3><p>Sometimes your body knows before your brain does. A tummy ache, a fast heart, or just feeling "hmm, this is weird". That is your uh-oh feeling. It is like a built-in alarm. When it goes off, stop and talk to someone on your team.</p>`,
+  rule:"You are never in trouble for asking for help. Telling is not tattling. Telling keeps people safe.",
+  scenarios:[
+   {q:"You saw something online that made you feel yucky and confused. You can't stop thinking about it. What do you do?", choices:[
+     {t:"Tell someone from my Safety Team, even if it feels awkward", best:true, fb:"Yes! Sharing a yucky feeling makes it smaller. A trusted grown-up can help you understand what you saw."},
+     {t:"Keep it to myself, I don't want to be a bother", fb:"You are never a bother. Keeping it inside can make it feel bigger and heavier."},
+     {t:"Look at more of it to understand it", fb:"Looking at more usually makes the yucky feeling worse. Close it and talk to someone."}]},
+   {q:"You told one grown-up and they were too busy to listen. What now?", choices:[
+     {t:"Go to the next person on my Safety Hand", best:true, fb:"Exactly! That is why you have five fingers. Keep telling until someone listens."},
+     {t:"Give up, nobody cares", fb:"Some grown-ups are busy or don't understand at first. That does not mean nobody cares. Try the next one."},
+     {t:"Ask an online friend what to do instead", fb:"Online friends you never met can't really help you, and some might not be who they say. Go to a real grown-up."}]}
+  ]},
+
+{ id:"who", icon:"\u{1F575}️", art:"trickster", title:"Who is really there?", blurb:"Anyone can pretend to be anyone.",
+  intro:`<p>Online, a profile picture, a name and an age are just things someone typed. They can be fake. A "kid your age" can be a grown-up. A "famous gamer" can be someone else.</p><p>Most people online are fine. But you can't see who is behind the screen, so it's smart to be careful with everyone you have not met in real life.</p>`,
+  points:["Someone you only know online is still a stranger, even after weeks of chatting.","They say they're your age, but you can't check.","They seem to like exactly the same things as you. Tricksters sometimes copy you to seem like a perfect match."],
+  rule:"Online-only friends are strangers. Keep your real-life info for real-life friends.",
+  power:[["Profile check","Is the account brand new? Few posts? Only pictures of other people? Be extra careful."],["Real friends only","Only accept friend requests from people you know in real life."],["Private profile","Ask a grown-up to help set your accounts to private."]],
+  scenarios:[
+   {q:"In a game, a player you don't know sends a friend request.", chat:[{who:"Sky_Gamer_11",t:"hiii u r so good at this game!! wanna be friends? im 11 too"}], choices:[
+     {t:"I don't know them in real life, so I decline", best:true, fb:"Great call. You can still be friendly in the game without adding strangers to your friends list."},
+     {t:"Accept, they're 11 like me", fb:"They SAY they're 11. Anyone can type a number. You can't check."},
+     {t:"Accept but ask for their photo to check", fb:"Photos can be fake or stolen too. And asking for photos can lead to them asking for yours."}]},
+   {q:"Which of these is okay to share with someone you only know online?", choices:[
+     {t:"Your favourite game", best:true, fb:"Right. Hobbies are fine. Info that shows where you are or who you are in real life stays private."},
+     {t:"The name of your school", fb:"Your school tells someone where to find you every day. Keep it private."},
+     {t:"A selfie in your school uniform", fb:"A uniform shows which school you go to. And your face is private info too."}]}
+  ]},
+
+{ id:"secrets", icon:"\u{1F92B}", art:"megaphone", title:"Secrets vs surprises", blurb:"The secret alarm bell.",
+  intro:`<p>A <strong>surprise</strong> is something fun that everyone finds out soon, like a birthday present. A <strong>secret</strong> is something you are told to keep hidden, maybe forever.</p><p>Surprises are great. But if anyone asks you to keep a secret from your parents or carers, that is an alarm bell. Safe people don't need you to hide things from the grown-ups who care for you.</p>`,
+  points:["\"Don't tell your parents.\"","\"This is just between us.\"","\"Grown-ups wouldn't understand us.\"","\"You'll get in trouble if you tell.\" (You won't!)"],
+  pointsTitle:"Alarm bell words",
+  rule:"No secrets from your parents or carers. Only surprises. If someone wants a secret, tell your Safety Team.",
+  scenarios:[
+   {q:"Your online friend says something that makes you a bit uncomfortable.", chat:[{who:"Sky_Gamer_11",t:"btw dont tell ur mum about me ok? she wont get it. its our thing \u{1F609}"}], choices:[
+     {t:"That's an alarm bell. I stop chatting and tell a grown-up", best:true, fb:"Perfect. A good friend never needs to be hidden. You did the right thing."},
+     {t:"Keep it secret, it feels special to have a secret friend", fb:"Feeling special is exactly how tricksters hook people. A real friend does not need to be hidden."},
+     {t:"Ask them why", fb:"They will probably have a clever answer. You don't need a reason. A secret from your parents is reason enough to tell."}]},
+   {q:"Your cousin is planning a surprise party for your dad and says 'don't tell Dad!'. Is that okay?", choices:[
+     {t:"Yes, that's a surprise. It's fun and Dad finds out soon", best:true, fb:"Right! Surprises are happy and they end soon. Secrets that make you feel weird are different."},
+     {t:"No, I must tell Dad right away", fb:"This one is a happy surprise that ends at the party. The alarm bell is for secrets that hide things or feel uncomfortable."},
+     {t:"I'm not sure, so I'll keep every secret I'm ever told", fb:"Not every secret is okay. Ask yourself: is it fun, and will everyone find out soon? If not, tell a grown-up."}]}
+  ]},
+
+{ id:"tricks", icon:"\u{1FA9D}", art:"fishhook", title:"Spot the sneaky moves", blurb:"How tricksters try to hook you.",
+  intro:`<p>Some grown-ups (and sometimes older kids) try to trick children online. Experts call this <em>grooming</em>. It works like fishing: first the bait, then the hook. If you know the moves, you can see the hook before it catches you.</p>`,
+  points:["<strong>The bait:</strong> lots of compliments, gifts, game coins or skins, \"you're so mature for your age\".","<strong>The special friend:</strong> \"I understand you better than anyone.\"","<strong>The secret:</strong> \"don't tell anyone about us\".","<strong>The private room:</strong> \"let's talk on another app\" or \"turn on your camera\".","<strong>The ask:</strong> asking for photos, personal info, or to meet up.","<strong>The trap:</strong> if you say no, they get angry, sad, or make threats."],
+  pointsTitle:"The trickster's moves",
+  rule:"See one move? Stop, block, and tell your Safety Team. You don't need to be sure. Telling is always okay.",
+  say:["No thanks.","I don't do that.","I'm not allowed.","My parents check my phone.","Bye."],
+  scenarios:[
+   {q:"A player has been super nice for weeks and now offers you something.", chat:[{who:"Pro_Helper",t:"ur my best friend here. i'll send u 2000 coins free! just add me on my other app, easier to chat there"}], choices:[
+     {t:"Free gifts plus moving to another app are two sneaky moves. I say no and tell a grown-up", best:true, fb:"You spotted the bait AND the private room. That is real hero thinking."},
+     {t:"Take the coins but stay on this app", fb:"Gifts are bait. They can make you feel like you owe them something later."},
+     {t:"Move to the other app, it's only chatting", fb:"Tricksters like private apps because nobody can see or report what happens there."}]},
+   {q:"You said no and now they are upset.", chat:[{who:"Pro_Helper",t:"wow after everything i did for u?? ur so mean. if u leave i'll tell everyone ur a liar"}], choices:[
+     {t:"Block them, take a screenshot of the chat, and tell my Safety Team", best:true, fb:"Yes! Guilt and threats are the trap. A real friend respects no. Blocking is not mean, it's smart."},
+     {t:"Say sorry and do what they want so they calm down", fb:"Giving in usually makes them ask for more. Saying no was right."},
+     {t:"Argue with them until they stop", fb:"Arguing keeps you talking to them. Block and tell instead."}]}
+  ]},
+
+{ id:"photos", icon:"\u{1F4F8}", art:"photo", title:"Your pictures are yours", blurb:"Photos stay with you. AI makes this extra important.",
+  intro:`<p>Here is one of the most important rules on this whole site: <strong>never send pictures of your body to anyone</strong>. Not to a stranger, not to a friend, not even if they send one first or say everyone does it.</p><p>Once a picture is sent, you can't get it back. It can be copied and shared in seconds. And today, computers using AI can even change a normal photo into a fake one that looks real. That's why the fewer pictures of you online, the safer you are.</p>`,
+  points:["Use an avatar, a drawing or your pet instead of your face as a profile picture.","Ask before posting photos of friends. Ask others to ask you too.","Turn off location in your camera and apps.","Being asked for photos of your body is always a red flag, from anyone."],
+  pointsStyle:"checks", pointsTitle:"Picture power rules",
+  rule:"Body pictures: never. Face pictures: as few as possible, and only to people you know in real life.",
+  say:["No.","I don't send pics.","Why are you asking that?","I'm telling my mum."],
+  scenarios:[
+   {q:"Someone in a chat asks for a photo.", chat:[{who:"Jay",t:"u seem cute, send a pic? just ur face, no big deal"}], choices:[
+     {t:"No. I don't send pictures to people I only know online", best:true, fb:"Exactly. Even 'just your face' can be misused, and it's often the first small step to asking for more."},
+     {t:"Send a picture with a funny filter so it's not really me", fb:"Filters can be removed, and it's still you. The answer is simply no."},
+     {t:"Send one and then delete it right away", fb:"Deleting on your side doesn't delete it on theirs. They can screenshot it in a second."}]},
+   {q:"Why can even a normal photo be risky now?", choices:[
+     {t:"Because AI tools can change it into a fake picture that looks real", best:true, fb:"Right. That's why keeping photos private matters more than ever. And if it ever happens, it is NOT your fault and grown-ups can help get it removed."},
+     {t:"It isn't risky at all", fb:"Most of the time nothing happens, but fake pictures can be made from normal ones. Keeping them private is smart."},
+     {t:"Because photos break your phone", fb:"Ha, no! The risk is that someone could copy or change the photo."}]}
+  ]},
+
+{ id:"shield", icon:"\u{1F511}", art:"shield", title:"Your info shield", blurb:"Passwords, location and private info.",
+  intro:`<p>Some information is like a key to your real life: your full name, address, school, phone number, where you are right now, and your passwords. Keep these behind your shield.</p>`,
+  points:["Make a strong password from 3 or 4 random words, like <em>purple-taco-rocket-moon</em>. Long beats complicated.","Never share passwords with friends. Only with a parent or carer.","Turn off location sharing in apps and games, unless your family uses it together.","Don't post photos that show your house number, street sign or school.","Log out on shared computers."],
+  pointsStyle:"checks", pointsTitle:"Shield checklist",
+  rule:"Private info stays private. Passwords are only shared with your parent or carer.",
+  power:[["Silly password trick","Pick 4 random words and imagine a silly picture of them. You'll remember it, nobody can guess it."],["Location check","With a grown-up, open your settings and check which apps know where you are."],["Two-step login","Ask a grown-up to turn on two-step login. Then a stolen password alone can't open your account."]],
+  scenarios:[
+   {q:"Your best friend asks for your game password so they can help you level up.", choices:[
+     {t:"Say no nicely. Passwords are only for me and my parents", best:true, fb:"Right. Even good friends can fall out, make mistakes, or get tricked. Keep your password to yourself."},
+     {t:"Share it, they're my best friend", fb:"Friendships change. Someone with your password could lock you out or pretend to be you."},
+     {t:"Share it and change it tomorrow", fb:"A lot can happen in one day. Just keep it private."}]},
+   {q:"Which password is the strongest?", choices:[
+     {t:"turtle-banana-cloud-drums", best:true, fb:"Yes! Long and random. Easy for you to remember, hard for anyone to guess."},
+     {t:"Max2015", fb:"A name plus a year is one of the first things people try."},
+     {t:"password123", fb:"This is one of the most used passwords in the world. It gets guessed in seconds."}]}
+  ]},
+
+{ id:"mean", icon:"\u{1F494}", art:"megaphone", title:"When people are mean", blurb:"Bullying online and how to be an upstander.",
+  intro:`<p>Sometimes people say hurtful things online, leave someone out on purpose, share embarrassing pictures, or spread lies. That's cyberbullying. It is never okay, and it is never your fault if it happens to you.</p>`,
+  points:["<strong>Don't reply.</strong> Bullies want a reaction.","<strong>Screenshot it.</strong> Save proof of the mean messages.","<strong>Block and report</strong> the account in the app.","<strong>Tell</strong> someone from your Safety Team."],
+  pointsStyle:"checks", pointsTitle:"If it happens to you",
+  extra:`<h3>Be an upstander, not a bystander</h3><p>If you see someone being picked on, you can help without fighting: don't like or share the mean stuff, send the person a kind message ("that wasn't okay, are you alright?"), report it, and tell a grown-up.</p>`,
+  rule:"Don't reply, save proof, block, report, tell. And be kind: there's a real person behind every screen.",
+  scenarios:[
+   {q:"In your class group chat, someone posts a mean edited picture of a classmate. Others are sending laughing emojis.", choices:[
+     {t:"Don't react, report it, message the classmate something kind, and tell a grown-up", best:true, fb:"That's being an upstander. Small kind actions make a big difference to the person being picked on."},
+     {t:"Send a laughing emoji so I fit in", fb:"Joining in, even with an emoji, makes it worse for the person being hurt."},
+     {t:"Forward it to my friends to show them how mean it is", fb:"Forwarding spreads it further, even if you mean well. Report it instead."}]},
+   {q:"Someone keeps sending you nasty messages. What's the first smart move?", choices:[
+     {t:"Screenshot the messages, then block and tell a grown-up", best:true, fb:"Yes. Proof helps grown-ups and the app take action. Blocking gives you peace."},
+     {t:"Send something even meaner back", fb:"That gives them the reaction they want and might get you in trouble too."},
+     {t:"Delete my account forever", fb:"You don't have to disappear because of someone else's bad behaviour. Block, report and tell first."}]}
+  ]},
+
+{ id:"scams", icon:"\u{1F381}", art:"fishhook", title:"Too good to be true", blurb:"Free coins, prizes and fake links.",
+  intro:`<p>"FREE coins!", "You won a phone!", "Click here for free skins!" These are usually scams. Scammers want your password, your parents' money, or to put bad software on your device.</p>`,
+  points:["Free game money generators. They don't exist.","\"You won!\" for a contest you never entered.","Messages that rush you: \"only 5 minutes left!\"","Links that ask you to log in.","Someone who wants you to use a parent's card."],
+  pointsTitle:"Scam alarm bells",
+  rule:"If it sounds too good to be true, it is. Don't click, don't log in, ask a grown-up.",
+  power:[["Go the long way","Never log in through a link in a message. Open the real app yourself instead."],["Ask first","Never buy anything or type in card numbers without a grown-up."],["Report","Use the report button on scam messages so they reach fewer kids."]],
+  scenarios:[
+   {q:"You get a message in your game:", chat:[{who:"FreeCoinsOfficial",t:"\u{1F389} CONGRATS! U won 10,000 free coins! Log in here in the next 10 min to claim: free-coins-now.xyz"}], choices:[
+     {t:"It's a scam. I don't click, I report it", best:true, fb:"You got it. Real games never give prizes like this, and the link would steal your password."},
+     {t:"Click quickly before time runs out", fb:"The time limit is a trick to rush you. Rushing stops you from thinking."},
+     {t:"Click but don't type my password", fb:"Just clicking can be risky. Don't click at all."}]}
+  ]},
+
+{ id:"wrong", icon:"\u{1F4AA}", art:"pip", title:"It's never your fault", blurb:"What to do if something already went wrong.",
+  intro:`<p>Maybe someone tricked you. Maybe you sent a picture and now you're scared. Maybe someone is threatening you. Listen carefully: <strong>you are not in trouble, and it is not your fault.</strong> The person who tricked you is the one who did wrong.</p><p>Tricksters often say "if you tell, you'll be in trouble" or "I'll share it". That's a lie to keep you quiet. Telling is the way out.</p>`,
+  points:["<strong>Stop</strong> replying. Don't send anything else, even if they threaten you.","<strong>Save proof</strong>: screenshot the chat and their username. (Don't save or screenshot any body pictures.)","<strong>Block and report</strong> the account.","<strong>Tell</strong> your Safety Team right away. They can help get pictures removed."],
+  pointsStyle:"checks", pointsTitle:"The rescue plan",
+  rule:"Stop. Save proof. Block. Tell. You are brave for asking for help.",
+  extra:`<div class="box">Did a picture of you get shared? There are free tools that help remove it from the internet. A grown-up can help you with <a href="https://takeitdown.ncmec.org" rel="noopener noreferrer">Take It Down</a>. More on the <a href="help.html">Get help page</a>.</div>`,
+  scenarios:[
+   {q:"Someone says they'll share a picture of you unless you send more.", choices:[
+     {t:"Stop replying and tell a trusted grown-up right away", best:true, fb:"Yes. Sending more never makes it stop. Grown-ups and helplines know how to deal with this. You are not alone."},
+     {t:"Send more so they leave me alone", fb:"They won't leave you alone. They'll ask for more. Stop and tell."},
+     {t:"Keep it secret because I'll get in trouble", fb:"You will NOT be in trouble. That fear is exactly what the trickster is using. Tell someone today."}]},
+   {q:"Whose fault is it when someone tricks a kid online?", choices:[
+     {t:"The person who tricked them", best:true, fb:"Always. Never the kid. Not even if the kid made a mistake or broke a rule."},
+     {t:"The kid, for talking to them", fb:"Nope. Tricksters are good at tricking. It's 100% their fault."},
+     {t:"Nobody's", fb:"It's the trickster's fault. That's why grown-ups and police take it seriously."}]}
+  ]}
+]};
+</script>
+<!--QUEST-->

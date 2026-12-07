@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids Quest (9 bis 12 Jahre) - Trickspotter</title>
+<meta name="description" content="Ein kostenloses Spiel für Kinder von 9 bis 12: Online-Trickser erkennen, die eigenen Fotos schützen und wissen, was zu tun ist, wenn sich etwas falsch anfühlt.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://trickspotter.org/de/kids.html">
+<link rel="alternate" hreflang="en" href="https://trickspotter.org/kids.html">
+<link rel="alternate" hreflang="nl" href="https://trickspotter.org/nl/kids.html">
+<link rel="alternate" hreflang="de" href="https://trickspotter.org/de/kids.html">
+<link rel="alternate" hreflang="fr" href="https://trickspotter.org/fr/kids.html">
+<link rel="alternate" hreflang="es" href="https://trickspotter.org/es/kids.html">
+<link rel="alternate" hreflang="x-default" href="https://trickspotter.org/kids.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kids Quest (9 bis 12 Jahre) - Trickspotter">
+<meta property="og:description" content="Ein kostenloses Spiel für Kinder von 9 bis 12: Online-Trickser erkennen, die eigenen Fotos schützen und wissen, was zu tun ist, wenn sich etwas falsch anfühlt.">
+<meta property="og:url" content="https://trickspotter.org/de/kids.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+<div class="beta" role="note"><span><strong>BETA</strong> Diese Seite wird noch getestet und geprüft. Fehler entdeckt? Sag uns bitte Bescheid.</span><nav class="langs" aria-label="Sprache"><a href="../kids.html" hreflang="en" lang="en">EN</a> <a href="../nl/kids.html" hreflang="nl" lang="nl">NL</a> <a href="../de/kids.html" hreflang="de" lang="de" aria-current="true">DE</a> <a href="../fr/kids.html" hreflang="fr" lang="fr">FR</a> <a href="../es/kids.html" hreflang="es" lang="es">ES</a></nav></div>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html">Trickspotter</a>
+  <nav class="nav" aria-label="Hauptmenü">
+    <a href="kids.html" aria-current="page">Kinder 9-12</a><a href="teens.html">Teens 13+</a><a href="parents.html">Eltern</a><a href="teachers.html">Lehrkräfte</a><a href="tools.html">Tools</a><a href="help.html">Hilfe</a>
+  </nav>
+  <a class="exit" href="#" data-exit>Schnell weg</a>
+</div></header>
+
+<main id="main">
+  <section id="mapwrap">
+    <div class="lhero">
+      <div class="hero-art" style="flex:0 0 auto"></div>
+      <div style="flex:1 1 300px">
+        <span class="tag">Kids Quest · 9 bis 12 Jahre</span>
+        <h1>Werde ein echter <span class="hl">Trickspotter</span></h1>
+        <p class="lead">Hallo, ich bin Pip! Im Internet gibt es ganz viel Tolles. Es gibt dort aber auch ein paar Trickser. Spiel alle 9 Level, sammle deine Abzeichen und hol dir deine Heldenurkunde. Du kannst mit jedem Level anfangen, das du magst.</p>
+      </div>
+    </div>
+    <div class="card" style="margin:16px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>Deine Abzeichen</strong><span id="count" class="muted"></span></div>
+      <div class="progressbar"><span id="bar"></span></div>
+      <div class="badges" id="badges"></div>
+      <p class="muted" style="margin:0;font-size:.85rem">Deine Abzeichen werden nur auf diesem Gerät gespeichert. <button class="btn alt small" id="reset">Neu anfangen</button></p>
+    </div>
+    <div class="grid" id="map"></div>
+  </section>
+
+  <section id="level" class="hidden"></section>
+
+  <section id="cert" class="hidden">
+    <div class="cert">
+      <h2>&#x1F3C5; Heldenurkunde</h2>
+      <p>Hiermit bestätigen wir, dass</p>
+      <p><input aria-label="Schreib deinen Vornamen" placeholder="dein Vorname"></p>
+      <p>alle 9 Level der Kids Quest von <strong>Trickspotter</strong> geschafft hat und weiß, wie man Trickser erkennt, seine Fotos schützt und um Hilfe bittet.</p>
+      <p style="font-size:2rem">&#x1F6E1;&#xFE0F; &#x1F989; &#x2B50;</p>
+      <p style="font-size:.85rem">Dein Name wird nirgendwo gespeichert oder hingeschickt.</p>
+      <button class="btn" id="printcert">Meine Urkunde drucken</button>
+    </div>
+  </section>
+
+  <section class="helpstrip">
+    <h2 style="margin-top:0">Fühlt sich gerade etwas falsch an?</h2>
+    <p>Erzähl es einem Erwachsenen, dem du vertraust. Du bekommst keinen Ärger. Du kannst auch kostenlos die Nummer gegen Kummer anrufen: <strong>116 111</strong> (Österreich und Schweiz: <strong>147</strong>). <a href="help.html">Mehr Hilfe</a>.</p>
+  </section>
+</main>
+<footer>Kostenlos, ohne Werbung, ohne Tracking. Von Freiwilligen gemacht. <a href="about.html">Über diese Seite</a><br><span class="credit">Eine Initiative des Teams von Farel Jasin Abba · Open Source auf <a href="https://github.com/freedomappsprivacy/trickspotter" rel="noopener">GitHub</a></span></footer>
+<script src="../assets/common.js"></script>
+<script>
+"use strict";
+document.querySelector(".hero-art").innerHTML = ART.pip;
+
+window.TRACK = { id:"kids", word:t("level"), levels:[
+{ id:"team", icon:"\u{1F91D}", art:"team", title:"Bau dein Sicherheitsteam", blurb:"Die Erwachsenen, die hinter dir stehen.",
+  intro:`<p>Jeder Held hat ein Team. Dein Sicherheitsteam besteht aus Erwachsenen, denen du vertraust. Zu ihnen gehst du, wenn sich etwas online (oder im echten Leben) komisch, gruselig oder verwirrend anfühlt.</p><p>Probier mal: Halt deine Hand hoch. Jeder Finger ist ein Erwachsener, dem du vertraust. Fallen dir fünf ein?</p>`,
+  extra:`<div class="box"><strong>Meine Sicherheitshand</strong> <span class="muted">(nur für dich, es wird nichts gespeichert)</span><div class="hand" style="margin-top:8px">
+    <div><label>Daumen</label><input placeholder="z. B. Mama oder Papa"></div><div><label>Zeigefinger</label><input placeholder="z. B. Oma"></div><div><label>Mittelfinger</label><input placeholder="z. B. meine Lehrerin"></div><div><label>Ringfinger</label><input placeholder="z. B. meine Tante"></div><div><label>Kleiner Finger</label><input placeholder="z. B. die Schulsozialarbeit"></div></div>
+    <p class="muted" style="margin-bottom:0">Tipp: Such dir Erwachsene von verschiedenen Orten aus, zum Beispiel zu Hause, in der Schule und in der Familie. Ist einer mal nicht da, hast du noch vier andere.</p></div>
+    <h3>Hör auf dein "Oh-oh"-Gefühl</h3><p>Manchmal weiß dein Körper etwas, bevor dein Kopf es merkt. Bauchweh, schnelles Herzklopfen oder einfach "hm, das ist komisch". Das ist dein Oh-oh-Gefühl. Es ist wie ein eingebauter Alarm. Wenn er losgeht, hör auf und sprich mit jemandem aus deinem Team.</p>`,
+  rule:"Du bekommst nie Ärger, wenn du um Hilfe bittest. Erzählen ist kein Petzen. Erzählen schützt Menschen.",
+  scenarios:[
+   {q:"Du hast online etwas gesehen, bei dem du dich eklig und verwirrt gefühlt hast. Du musst immer daran denken. Was machst du?", choices:[
+     {t:"Ich erzähle es jemandem aus meinem Sicherheitsteam, auch wenn es sich komisch anfühlt", best:true, fb:"Ja! Wenn du ein schlechtes Gefühl teilst, wird es kleiner. Ein Erwachsener, dem du vertraust, kann dir helfen zu verstehen, was du gesehen hast."},
+     {t:"Ich behalte es für mich, ich will niemanden nerven", fb:"Du nervst nie. Wenn du es in dir behältst, kann es sich größer und schwerer anfühlen."},
+     {t:"Ich schaue mir mehr davon an, um es zu verstehen", fb:"Mehr anschauen macht das schlechte Gefühl meistens schlimmer. Mach es zu und sprich mit jemandem."}]},
+   {q:"Du hast es einem Erwachsenen erzählt, aber er hatte keine Zeit zuzuhören. Und jetzt?", choices:[
+     {t:"Ich gehe zur nächsten Person auf meiner Sicherheitshand", best:true, fb:"Genau! Dafür hast du fünf Finger. Erzähl es weiter, bis jemand zuhört."},
+     {t:"Ich gebe auf, es interessiert ja eh keinen", fb:"Manche Erwachsene haben gerade viel zu tun oder verstehen es erst nicht. Das heißt nicht, dass es keinen interessiert. Versuch es beim Nächsten."},
+     {t:"Ich frage lieber einen Online-Freund, was ich tun soll", fb:"Online-Freunde, die du nie getroffen hast, können dir nicht richtig helfen, und manche sind nicht die, für die sie sich ausgeben. Geh zu einem echten Erwachsenen."}]}
+  ]},
+
+{ id:"who", icon:"\u{1F575}️", art:"trickster", title:"Wer ist wirklich da?", blurb:"Jeder kann so tun, als wäre er jemand anderes.",
+  intro:`<p>Online sind ein Profilbild, ein Name und ein Alter einfach nur Dinge, die jemand eingetippt hat. Sie können falsch sein. Ein "Kind in deinem Alter" kann ein Erwachsener sein. Ein "berühmter Gamer" kann jemand anderes sein.</p><p>Die meisten Menschen online sind in Ordnung. Aber du kannst nicht sehen, wer hinter dem Bildschirm sitzt. Deshalb ist es schlau, bei allen vorsichtig zu sein, die du nicht im echten Leben kennst.</p>`,
+  points:["Jemand, den du nur online kennst, ist immer noch ein Fremder, auch nach Wochen voller Chats.","Er sagt, er ist so alt wie du, aber das kannst du nicht überprüfen.","Er mag genau die gleichen Sachen wie du. Trickser machen dich manchmal nach, damit es so aussieht, als würdet ihr perfekt zusammenpassen."],
+  pointsTitle:"Achtung bei",
+  rule:"Freunde, die du nur online kennst, sind Fremde. Deine echten Infos sind für deine echten Freunde.",
+  power:[["Profil-Check","Ist das Konto ganz neu? Wenige Beiträge? Nur Fotos von anderen Leuten? Dann sei besonders vorsichtig."],["Nur echte Freunde","Nimm nur Freundschaftsanfragen von Leuten an, die du im echten Leben kennst."],["Privates Profil","Bitte einen Erwachsenen, deine Konten mit dir zusammen auf privat zu stellen."]],
+  scenarios:[
+   {q:"In einem Spiel schickt dir ein Spieler, den du nicht kennst, eine Freundschaftsanfrage.", chat:[{who:"Sky_Gamer_11",t:"haiii du bist echt gut in dem spiel!! wollen wir freunde sein? bin auch 11"}], choices:[
+     {t:"Ich kenne ihn nicht im echten Leben, also lehne ich ab", best:true, fb:"Gute Entscheidung. Du kannst im Spiel trotzdem freundlich sein, ohne Fremde zu deiner Freundesliste hinzuzufügen."},
+     {t:"Annehmen, er ist 11 wie ich", fb:"Er SAGT, dass er 11 ist. Jeder kann eine Zahl tippen. Du kannst es nicht überprüfen."},
+     {t:"Annehmen, aber nach einem Foto fragen, um es zu überprüfen", fb:"Fotos können auch falsch oder geklaut sein. Und wenn du nach Fotos fragst, kann er bald nach deinen fragen."}]},
+   {q:"Was davon ist okay, mit jemandem zu teilen, den du nur online kennst?", choices:[
+     {t:"Dein Lieblingsspiel", best:true, fb:"Richtig. Hobbys sind okay. Alles, was zeigt, wo du bist oder wer du im echten Leben bist, bleibt privat."},
+     {t:"Der Name deiner Schule", fb:"Deine Schule verrät jemandem, wo er dich jeden Tag findet. Behalte sie für dich."},
+     {t:"Ein Selfie im Trikot deines Sportvereins", fb:"Ein Vereinslogo zeigt, wo du jede Woche bist. Und dein Gesicht ist auch eine private Info."}]}
+  ]},
+
+{ id:"secrets", icon:"\u{1F92B}", art:"megaphone", title:"Geheimnisse und Überraschungen", blurb:"Die Geheimnis-Alarmglocke.",
+  intro:`<p>Eine <strong>Überraschung</strong> ist etwas Schönes, das alle bald erfahren, zum Beispiel ein Geburtstagsgeschenk. Ein <strong>Geheimnis</strong> ist etwas, das du verstecken sollst, vielleicht für immer.</p><p>Überraschungen sind toll. Aber wenn dich jemand bittet, etwas vor deinen Eltern geheim zu halten, klingelt die Alarmglocke. Menschen, die es gut mit dir meinen, wollen nicht, dass du etwas vor den Erwachsenen versteckst, die sich um dich kümmern.</p>`,
+  points:["\"Sag es nicht deinen Eltern.\"","\"Das bleibt unter uns.\"","\"Erwachsene verstehen uns sowieso nicht.\"","\"Wenn du es erzählst, bekommst du Ärger.\" (Stimmt nicht!)"],
+  pointsTitle:"Alarmglocken-Sätze",
+  rule:"Keine Geheimnisse vor deinen Eltern. Nur Überraschungen. Will jemand ein Geheimnis mit dir? Erzähl es deinem Sicherheitsteam.",
+  scenarios:[
+   {q:"Dein Online-Freund sagt etwas, bei dem du dich ein bisschen unwohl fühlst.", chat:[{who:"Sky_Gamer_11",t:"übrigens sag deiner mama nix von mir ok? die checkt das nicht. ist unser ding \u{1F609}"}], choices:[
+     {t:"Das ist eine Alarmglocke. Ich höre auf zu chatten und erzähle es einem Erwachsenen", best:true, fb:"Perfekt. Einen guten Freund muss man nie verstecken. Das hast du richtig gemacht."},
+     {t:"Ich halte es geheim, es fühlt sich besonders an, einen geheimen Freund zu haben", fb:"Sich besonders fühlen ist genau das, womit Trickser Leute an den Haken kriegen. Einen echten Freund muss man nicht verstecken."},
+     {t:"Ich frage, warum", fb:"Er hat bestimmt eine schlaue Antwort. Du brauchst keinen Grund. Ein Geheimnis vor deinen Eltern ist schon Grund genug, es zu erzählen."}]},
+   {q:"Deine Cousine plant eine Überraschungsparty für deinen Papa und sagt: 'Nichts Papa verraten!' Ist das okay?", choices:[
+     {t:"Ja, das ist eine Überraschung. Sie macht Spaß und Papa erfährt es bald", best:true, fb:"Richtig! Überraschungen sind fröhlich und schnell vorbei. Geheimnisse, bei denen du ein komisches Gefühl hast, sind etwas anderes."},
+     {t:"Nein, ich muss es Papa sofort sagen", fb:"Das ist eine fröhliche Überraschung, die bei der Party endet. Die Alarmglocke ist für Geheimnisse, die etwas verstecken oder sich schlecht anfühlen."},
+     {t:"Ich weiß nicht, also behalte ich jedes Geheimnis, das ich höre", fb:"Nicht jedes Geheimnis ist okay. Frag dich: Macht es Spaß, und erfahren es alle bald? Wenn nicht, erzähl es einem Erwachsenen."}]}
+  ]},
+
+{ id:"tricks", icon:"\u{1FA9D}", art:"fishhook", title:"Erkenne die fiesen Tricks", blurb:"Wie Trickser versuchen, dich an den Haken zu kriegen.",
+  intro:`<p>Manche Erwachsene (und manchmal ältere Kinder) versuchen, Kinder online auszutricksen. Fachleute nennen das <em>Cybergrooming</em>. Es funktioniert wie Angeln: erst der Köder, dann der Haken. Wenn du die Tricks kennst, siehst du den Haken, bevor er dich erwischt.</p>`,
+  points:["<strong>Der Köder:</strong> ganz viele Komplimente, Geschenke, Spielmünzen oder Skins, \"du bist so reif für dein Alter\".","<strong>Der besondere Freund:</strong> \"ich verstehe dich besser als alle anderen\".","<strong>Das Geheimnis:</strong> \"erzähl niemandem von uns\".","<strong>Der private Raum:</strong> \"lass uns in einer anderen App schreiben\" oder \"mach mal deine Kamera an\".","<strong>Die Bitte:</strong> nach Fotos, privaten Infos oder einem Treffen fragen.","<strong>Die Falle:</strong> Wenn du Nein sagst, werden sie wütend oder traurig oder drohen dir."],
+  pointsTitle:"Die Tricks der Trickser",
+  rule:"Siehst du einen Trick? Stopp, blockieren und deinem Sicherheitsteam erzählen. Du musst dir nicht sicher sein. Erzählen ist immer okay.",
+  say:["Nein danke.","Das mache ich nicht.","Das darf ich nicht.","Meine Eltern schauen auf mein Handy.","Tschüss."],
+  scenarios:[
+   {q:"Ein Spieler ist seit Wochen superlieb und bietet dir jetzt etwas an.", chat:[{who:"Pro_Helper",t:"du bist mein bester freund hier. ich schick dir 2000 münzen gratis! füg mich nur in meiner anderen app hinzu, da chattet es sich leichter"}], choices:[
+     {t:"Gratis-Geschenke und eine andere App sind zwei fiese Tricks. Ich sage Nein und erzähle es einem Erwachsenen", best:true, fb:"Du hast den Köder UND den privaten Raum erkannt. Das ist echtes Heldendenken."},
+     {t:"Die Münzen nehmen, aber in dieser App bleiben", fb:"Geschenke sind Köder. Durch sie kannst du später das Gefühl bekommen, dass du ihm etwas schuldest."},
+     {t:"In die andere App wechseln, ist ja nur Chatten", fb:"Trickser mögen private Apps, weil dort niemand sehen oder melden kann, was passiert."}]},
+   {q:"Du hast Nein gesagt, und jetzt ist er sauer.", chat:[{who:"Pro_Helper",t:"wow nach allem was ich für dich gemacht hab?? du bist so gemein. wenn du gehst sag ich allen dass du lügst"}], choices:[
+     {t:"Blockieren, einen Screenshot vom Chat machen und es meinem Sicherheitsteam erzählen", best:true, fb:"Ja! Schuldgefühle und Drohungen sind die Falle. Ein echter Freund akzeptiert ein Nein. Blockieren ist nicht gemein, sondern schlau."},
+     {t:"Mich entschuldigen und machen, was er will, damit er sich beruhigt", fb:"Wenn du nachgibst, wollen sie meistens noch mehr. Nein zu sagen war richtig."},
+     {t:"Mit ihm streiten, bis er aufhört", fb:"Wenn du streitest, redest du weiter mit ihm. Blockier ihn lieber und erzähl es."}]}
+  ]},
+
+{ id:"photos", icon:"\u{1F4F8}", art:"photo", title:"Deine Fotos gehören dir", blurb:"Fotos bleiben bei dir. Wegen KI ist das extra wichtig.",
+  intro:`<p>Das ist eine der wichtigsten Regeln auf dieser ganzen Seite: <strong>Schick niemals Fotos von deinem Körper an irgendwen</strong>. Nicht an Fremde, nicht an Freunde, auch nicht, wenn jemand zuerst eins schickt oder sagt, dass das alle machen.</p><p>Wenn ein Foto einmal verschickt ist, bekommst du es nicht zurück. Es kann in Sekunden kopiert und geteilt werden. Und heute können Computer mit KI sogar aus einem normalen Foto ein falsches machen, das echt aussieht. Darum gilt: Je weniger Fotos von dir online sind, desto sicherer bist du.</p>`,
+  points:["Nimm einen Avatar, eine Zeichnung oder dein Haustier als Profilbild statt deinem Gesicht.","Frag, bevor du Fotos von Freunden postest. Und bitte andere, dich auch zu fragen.","Schalte den Standort in deiner Kamera und in Apps aus.","Wenn jemand nach Fotos von deinem Körper fragt, ist das immer ein Warnsignal, egal wer es ist."],
+  pointsStyle:"checks", pointsTitle:"Foto-Regeln",
+  rule:"Fotos von deinem Körper: niemals. Fotos von deinem Gesicht: so wenig wie möglich, und nur an Leute, die du im echten Leben kennst.",
+  say:["Nein.","Ich schicke keine Fotos.","Warum fragst du das?","Ich sag das meiner Mama."],
+  scenarios:[
+   {q:"Jemand im Chat fragt nach einem Foto.", chat:[{who:"Jay",t:"du wirkst süß, schickst du ein bild? nur dein gesicht, ist doch nix"}], choices:[
+     {t:"Nein. Ich schicke keine Fotos an Leute, die ich nur online kenne", best:true, fb:"Genau. Auch 'nur dein Gesicht' kann missbraucht werden, und oft ist es der erste kleine Schritt, um nach mehr zu fragen."},
+     {t:"Ein Foto mit lustigem Filter schicken, dann bin es nicht wirklich ich", fb:"Filter kann man entfernen, und du bist es trotzdem. Die Antwort ist einfach Nein."},
+     {t:"Eins schicken und sofort wieder löschen", fb:"Wenn du es bei dir löschst, ist es bei ihm nicht weg. Er kann in einer Sekunde einen Screenshot machen."}]},
+   {q:"Warum kann heute sogar ein normales Foto riskant sein?", choices:[
+     {t:"Weil KI daraus ein falsches Bild machen kann, das echt aussieht", best:true, fb:"Richtig. Darum ist es wichtiger denn je, Fotos privat zu halten. Und wenn es doch passiert, ist es NICHT deine Schuld, und Erwachsene können helfen, es löschen zu lassen."},
+     {t:"Das ist gar nicht riskant", fb:"Meistens passiert nichts, aber aus normalen Fotos können falsche gemacht werden. Sie privat zu halten ist schlau."},
+     {t:"Weil Fotos dein Handy kaputt machen", fb:"Haha, nein! Das Risiko ist, dass jemand das Foto kopiert oder verändert."}]}
+  ]},
+
+{ id:"shield", icon:"\u{1F511}", art:"shield", title:"Dein Daten-Schild", blurb:"Passwörter, Standort und private Infos.",
+  intro:`<p>Manche Infos sind wie ein Schlüssel zu deinem echten Leben: dein voller Name, deine Adresse, deine Schule, deine Handynummer, wo du gerade bist, und deine Passwörter. Halte sie hinter deinem Schild.</p>`,
+  points:["Mach ein starkes Passwort aus 3 oder 4 zufälligen Wörtern, zum Beispiel <em>lila-taco-rakete-mond</em>. Lang ist besser als kompliziert.","Verrate Passwörter nie Freunden. Nur einem Elternteil.","Schalte das Teilen deines Standorts in Apps und Spielen aus, außer deine Familie nutzt es gemeinsam.","Poste keine Fotos, auf denen deine Hausnummer, ein Straßenschild oder deine Schule zu sehen ist.","Melde dich an Computern ab, die du mit anderen teilst."],
+  pointsStyle:"checks", pointsTitle:"Schild-Checkliste",
+  rule:"Private Infos bleiben privat. Passwörter teilst du nur mit deinen Eltern.",
+  power:[["Verrückter Passwort-Trick","Such dir 4 zufällige Wörter aus und stell dir ein verrücktes Bild dazu vor. Du merkst es dir, niemand kann es erraten."],["Standort-Check","Öffne mit einem Erwachsenen die Einstellungen und schau, welche Apps wissen, wo du bist."],["Anmeldung in zwei Schritten","Bitte einen Erwachsenen, die Zwei-Faktor-Anmeldung einzuschalten. Dann reicht ein geklautes Passwort allein nicht, um in dein Konto zu kommen."]],
+  scenarios:[
+   {q:"Deine beste Freundin fragt nach deinem Spiel-Passwort, damit sie dir helfen kann, ein Level aufzusteigen.", choices:[
+     {t:"Nett Nein sagen. Passwörter sind nur für mich und meine Eltern", best:true, fb:"Richtig. Auch gute Freunde können sich streiten, Fehler machen oder ausgetrickst werden. Behalte dein Passwort für dich."},
+     {t:"Es ihr sagen, sie ist meine beste Freundin", fb:"Freundschaften ändern sich. Jemand mit deinem Passwort kann dich aussperren oder so tun, als wäre er du."},
+     {t:"Es ihr sagen und morgen ändern", fb:"An einem Tag kann viel passieren. Behalte es einfach für dich."}]},
+   {q:"Welches Passwort ist am stärksten?", choices:[
+     {t:"schildkröte-banane-wolke-trommel", best:true, fb:"Ja! Lang und zufällig. Leicht für dich zu merken, schwer für andere zu erraten."},
+     {t:"Max2015", fb:"Ein Name mit einer Jahreszahl gehört zu den ersten Sachen, die Leute ausprobieren."},
+     {t:"passwort123", fb:"Das ist eines der am häufigsten benutzten Passwörter. Es wird in Sekunden erraten."}]}
+  ]},
+
+{ id:"mean", icon:"\u{1F494}", art:"megaphone", title:"Wenn andere gemein sind", blurb:"Mobbing im Netz und wie du anderen hilfst.",
+  intro:`<p>Manchmal sagen Leute online verletzende Dinge, schließen jemanden absichtlich aus, teilen peinliche Fotos oder verbreiten Lügen. Das ist Cybermobbing. Es ist nie okay, und es ist nie deine Schuld, wenn es dir passiert.</p>`,
+  points:["<strong>Antworte nicht.</strong> Mobber wollen eine Reaktion.","<strong>Mach einen Screenshot.</strong> Sichere Beweise von den gemeinen Nachrichten.","<strong>Blockiere und melde</strong> das Konto in der App.","<strong>Erzähl es</strong> jemandem aus deinem Sicherheitsteam."],
+  pointsStyle:"checks", pointsTitle:"Wenn es dir passiert",
+  extra:`<h3>Hilf mit, statt nur zuzuschauen</h3><p>Siehst du, dass jemand fertiggemacht wird? Du kannst helfen, ohne zu streiten: Like und teile die gemeinen Sachen nicht, schick der Person eine nette Nachricht ("das war nicht okay, geht's dir gut?"), melde es und erzähl es einem Erwachsenen.</p>`,
+  rule:"Nicht antworten, Beweise sichern, blockieren, melden, erzählen. Und sei nett: Hinter jedem Bildschirm sitzt ein echter Mensch.",
+  scenarios:[
+   {q:"In eurem Klassenchat postet jemand ein gemeines, bearbeitetes Foto von einer Mitschülerin. Andere schicken Lach-Emojis.", choices:[
+     {t:"Nicht reagieren, es melden, der Mitschülerin etwas Nettes schreiben und es einem Erwachsenen erzählen", best:true, fb:"So hilfst du mit. Kleine nette Gesten machen für jemanden, der fertiggemacht wird, einen großen Unterschied."},
+     {t:"Ein Lach-Emoji schicken, damit ich dazugehöre", fb:"Mitmachen, auch mit einem Emoji, macht es für die verletzte Person schlimmer."},
+     {t:"Es an meine Freunde weiterleiten, um zu zeigen, wie gemein es ist", fb:"Weiterleiten verbreitet es noch mehr, auch wenn du es gut meinst. Melde es lieber."}]},
+   {q:"Jemand schickt dir immer wieder fiese Nachrichten. Was ist der erste schlaue Schritt?", choices:[
+     {t:"Screenshots machen, dann blockieren und es einem Erwachsenen erzählen", best:true, fb:"Ja. Mit Beweisen können Erwachsene und die App etwas tun. Blockieren bringt dir Ruhe."},
+     {t:"Etwas noch Gemeineres zurückschicken", fb:"Dann bekommt er genau die Reaktion, die er will, und vielleicht bekommst du dann auch Ärger."},
+     {t:"Mein Konto für immer löschen", fb:"Du musst nicht verschwinden, nur weil sich jemand anderes schlecht benimmt. Erst blockieren, melden und erzählen."}]}
+  ]},
+
+{ id:"scams", icon:"\u{1F381}", art:"fishhook", title:"Zu schön, um wahr zu sein", blurb:"Gratis-Münzen, Preise und falsche Links.",
+  intro:`<p>"GRATIS Münzen!", "Du hast ein Handy gewonnen!", "Klick hier für gratis Skins!" Das ist meistens Betrug. Betrüger wollen dein Passwort, das Geld deiner Eltern oder schlechte Software auf dein Gerät bringen.</p>`,
+  points:["Generatoren für gratis Spielgeld. Die gibt es nicht.","\"Du hast gewonnen!\" bei einem Gewinnspiel, bei dem du nie mitgemacht hast.","Nachrichten, die dich hetzen: \"nur noch 5 Minuten!\"","Links, bei denen du dich anmelden sollst.","Jemand, der will, dass du die Karte deiner Eltern benutzt."],
+  pointsTitle:"Betrugs-Alarmglocken",
+  rule:"Wenn es zu schön klingt, um wahr zu sein, ist es das auch. Nicht klicken, nicht anmelden, einen Erwachsenen fragen.",
+  power:[["Nimm den langen Weg","Melde dich nie über einen Link in einer Nachricht an. Öffne lieber selbst die echte App."],["Erst fragen","Kauf nie etwas und tipp nie Kartennummern ein ohne einen Erwachsenen."],["Melden","Benutze den Melde-Knopf bei Betrugsnachrichten, damit sie weniger Kinder erreichen."]],
+  scenarios:[
+   {q:"Du bekommst eine Nachricht in deinem Spiel:", chat:[{who:"FreeCoinsOfficial",t:"\u{1F389} GLÜCKWUNSCH! Du hast 10.000 gratis Münzen gewonnen! Melde dich in 10 Min hier an: free-coins-now.xyz"}], choices:[
+     {t:"Das ist Betrug. Ich klicke nicht und melde es", best:true, fb:"Gut erkannt. Echte Spiele verschenken nie solche Preise, und der Link würde dein Passwort klauen."},
+     {t:"Schnell klicken, bevor die Zeit abläuft", fb:"Das Zeitlimit ist ein Trick, um dich zu hetzen. Wenn du hetzt, denkst du nicht richtig nach."},
+     {t:"Klicken, aber mein Passwort nicht eintippen", fb:"Schon das Klicken kann riskant sein. Klick gar nicht."}]}
+  ]},
+
+{ id:"wrong", icon:"\u{1F4AA}", art:"pip", title:"Es ist nie deine Schuld", blurb:"Was du tun kannst, wenn schon etwas schiefgelaufen ist.",
+  intro:`<p>Vielleicht hat dich jemand ausgetrickst. Vielleicht hast du ein Foto verschickt und hast jetzt Angst. Vielleicht droht dir jemand. Hör gut zu: <strong>Du bekommst keinen Ärger, und es ist nicht deine Schuld.</strong> Wer dich ausgetrickst hat, hat etwas falsch gemacht.</p><p>Trickser sagen oft: "Wenn du es erzählst, bekommst du Ärger" oder "Dann teile ich es". Das ist eine Lüge, damit du still bleibst. Erzählen ist der Weg nach draußen.</p>`,
+  points:["<strong>Hör auf</strong> zu antworten. Schick nichts mehr, auch nicht, wenn gedroht wird.","<strong>Sichere Beweise</strong>: Mach einen Screenshot vom Chat und vom Benutzernamen. (Speichere keine Körperbilder und mach keine Screenshots davon.)","<strong>Blockiere und melde</strong> das Konto.","<strong>Erzähl es</strong> sofort deinem Sicherheitsteam. Sie können helfen, Fotos löschen zu lassen."],
+  pointsStyle:"checks", pointsTitle:"Der Rettungsplan",
+  rule:"Stopp. Beweise sichern. Blockieren. Erzählen. Du bist mutig, wenn du um Hilfe bittest.",
+  extra:`<div class="box">Wurde ein Foto von dir geteilt? Es gibt kostenlose Hilfen, um es aus dem Internet entfernen zu lassen. Ein Erwachsener kann dir mit <a href="https://takeitdown.ncmec.org" rel="noopener noreferrer">Take It Down</a> helfen. Mehr auf der <a href="help.html">Hilfe-Seite</a>.</div>`,
+  scenarios:[
+   {q:"Jemand sagt, er teilt ein Foto von dir, wenn du nicht noch mehr schickst.", choices:[
+     {t:"Nicht mehr antworten und es sofort einem Erwachsenen erzählen, dem ich vertraue", best:true, fb:"Ja. Mehr schicken lässt es nie aufhören. Erwachsene und Hilfetelefone wissen, was zu tun ist. Du bist nicht allein."},
+     {t:"Mehr schicken, damit er mich in Ruhe lässt", fb:"Dann lässt er dich nicht in Ruhe. Er will noch mehr. Hör auf und erzähl es."},
+     {t:"Es geheim halten, weil ich sonst Ärger bekomme", fb:"Du bekommst KEINEN Ärger. Genau diese Angst nutzt der Trickser aus. Erzähl es heute noch jemandem."}]},
+   {q:"Wessen Schuld ist es, wenn jemand ein Kind online austrickst?", choices:[
+     {t:"Die Schuld von dem, der das Kind ausgetrickst hat", best:true, fb:"Immer. Nie die des Kindes. Auch nicht, wenn das Kind einen Fehler gemacht oder eine Regel gebrochen hat."},
+     {t:"Die Schuld des Kindes, weil es mit ihm geredet hat", fb:"Nein. Trickser sind gut im Austricksen. Es ist zu 100 % ihre Schuld."},
+     {t:"Niemandes Schuld", fb:"Es ist die Schuld des Tricksers. Darum nehmen Erwachsene und die Polizei das ernst."}]}
+  ]}
+]};
+</script>
+<script src="../assets/quest.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+TITLE: Kids Quest (9 tot 12 jaar) - {{BRAND}}
+DESC: Een gratis spel voor kinderen van 9 tot 12: leer online bedriegers herkennen, bescherm je foto's en weet wat je doet als iets niet goed voelt.
+BODY:
+FOOTER: Gratis, geen reclame, geen tracking. Gemaakt door vrijwilligers. <a href="about.html">Over deze site</a>
+---
+<main id="main">
+  <section id="mapwrap">
+    <div class="lhero">
+      <div class="hero-art" style="flex:0 0 auto"></div>
+      <div style="flex:1 1 300px">
+        <span class="tag">Kids Quest · 9 tot 12 jaar</span>
+        <h1>Word een echte <span class="hl">Trickspotter</span></h1>
+        <p class="lead">Hoi, ik ben Pip! Op internet is heel veel leuks te vinden. Er zitten ook een paar bedriegers. Speel alle 9 levels, verdien je badges en haal je heldencertificaat. Je mag beginnen bij elk level dat je wilt.</p>
+      </div>
+    </div>
+    <div class="card" style="margin:16px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>Jouw badges</strong><span id="count" class="muted"></span></div>
+      <div class="progressbar"><span id="bar"></span></div>
+      <div class="badges" id="badges"></div>
+      <p class="muted" style="margin:0;font-size:.85rem">Je badges worden alleen op dit apparaat bewaard. <button class="btn alt small" id="reset">Opnieuw beginnen</button></p>
+    </div>
+    <div class="grid" id="map"></div>
+  </section>
+
+  <section id="level" class="hidden"></section>
+
+  <section id="cert" class="hidden">
+    <div class="cert">
+      <h2>&#x1F3C5; Heldencertificaat</h2>
+      <p>Hierbij verklaren we dat</p>
+      <p><input aria-label="Typ je voornaam" placeholder="je voornaam"></p>
+      <p>alle 9 levels van de Kids Quest van <strong>{{BRAND}}</strong> heeft gehaald en weet hoe je bedriegers herkent, je foto's beschermt en om hulp vraagt.</p>
+      <p style="font-size:2rem">&#x1F6E1;&#xFE0F; &#x1F989; &#x2B50;</p>
+      <p style="font-size:.85rem">Je naam wordt nergens bewaard of naartoe gestuurd.</p>
+      <button class="btn" id="printcert">Print mijn certificaat</button>
+    </div>
+  </section>
+
+  <section class="helpstrip">
+    <h2 style="margin-top:0">Voelt er nu iets niet goed?</h2>
+    <p>Vertel het een volwassene die je vertrouwt. Je krijgt geen straf. Je kunt ook gratis De Kindertelefoon bellen: <strong>0800-0432</strong> (België: Awel, <strong>102</strong>). <a href="help.html">Meer hulp</a>.</p>
+  </section>
+</main>
+---
+<script>
+"use strict";
+document.querySelector(".hero-art").innerHTML = ART.pip;
+
+window.TRACK = { id:"kids", word:t("level"), levels:[
+{ id:"team", icon:"\u{1F91D}", art:"team", title:"Maak je Veiligheidsteam", blurb:"De volwassenen die achter je staan.",
+  intro:`<p>Elke held heeft een team. Jouw Veiligheidsteam bestaat uit volwassenen die je vertrouwt. Naar hen ga je als iets online (of gewoon in het echt) raar, eng of verwarrend voelt.</p><p>Probeer dit: steek je hand op. Elke vinger is één volwassene die je vertrouwt. Kun je er vijf noemen?</p>`,
+  extra:`<div class="box"><strong>Mijn Veiligheidshand</strong> <span class="muted">(alleen voor jou, er wordt niets bewaard)</span><div class="hand" style="margin-top:8px">
+    <div><label>Duim</label><input placeholder="bijv. mama of papa"></div><div><label>Wijsvinger</label><input placeholder="bijv. oma"></div><div><label>Middelvinger</label><input placeholder="bijv. mijn juf of meester"></div><div><label>Ringvinger</label><input placeholder="bijv. mijn tante"></div><div><label>Pink</label><input placeholder="bijv. de vertrouwenspersoon op school"></div></div>
+    <p class="muted" style="margin-bottom:0">Tip: kies volwassenen van verschillende plekken, zoals thuis, school en familie. Is er eentje niet, dan heb je er nog vier.</p></div>
+    <h3>Luister naar je "oei"-gevoel</h3><p>Soms weet je lichaam het eerder dan je hoofd. Buikpijn, een snel kloppend hart, of gewoon "hmm, dit is raar". Dat is je oei-gevoel. Het is een soort ingebouwd alarm. Gaat het af? Stop dan en praat met iemand uit je team.</p>`,
+  rule:"Je krijgt nooit straf als je om hulp vraagt. Vertellen is geen klikken. Vertellen houdt mensen veilig.",
+  scenarios:[
+   {q:"Je zag online iets waar je een naar en verward gevoel van kreeg. Je blijft eraan denken. Wat doe je?", choices:[
+     {t:"Het vertellen aan iemand uit mijn Veiligheidsteam, ook al voelt dat ongemakkelijk", best:true, fb:"Ja! Als je een naar gevoel deelt, wordt het kleiner. Een volwassene die je vertrouwt kan je helpen begrijpen wat je zag."},
+     {t:"Het voor mezelf houden, ik wil niemand lastigvallen", fb:"Je valt nooit iemand lastig. Als je het binnenhoudt, kan het groter en zwaarder voelen."},
+     {t:"Er meer van bekijken om het te snappen", fb:"Meer kijken maakt het nare gevoel meestal erger. Sluit het en praat met iemand."}]},
+   {q:"Je hebt het aan één volwassene verteld, maar die had het te druk om te luisteren. Wat nu?", choices:[
+     {t:"Naar de volgende persoon op mijn Veiligheidshand gaan", best:true, fb:"Precies! Daarom heb je vijf vingers. Blijf het vertellen tot iemand luistert."},
+     {t:"Opgeven, niemand interesseert het", fb:"Sommige volwassenen zijn druk of snappen het eerst niet. Dat betekent niet dat niemand om je geeft. Probeer de volgende."},
+     {t:"Aan een online vriend vragen wat ik moet doen", fb:"Online vrienden die je nooit hebt ontmoet, kunnen je niet echt helpen, en sommigen zijn niet wie ze zeggen. Ga naar een echte volwassene."}]}
+  ]},
+
+{ id:"who", icon:"\u{1F575}️", art:"trickster", title:"Wie zit er echt?", blurb:"Iedereen kan doen alsof hij iemand anders is.",
+  intro:`<p>Online zijn een profielfoto, een naam en een leeftijd gewoon dingen die iemand heeft getypt. Ze kunnen nep zijn. Een "kind van jouw leeftijd" kan een volwassene zijn. Een "bekende gamer" kan iemand anders zijn.</p><p>De meeste mensen online zijn oké. Maar je kunt niet zien wie er achter het scherm zit. Daarom is het slim om voorzichtig te zijn met iedereen die je niet in het echt kent.</p>`,
+  points:["Iemand die je alleen online kent, blijft een vreemde, ook na weken chatten.","Ze zeggen dat ze net zo oud zijn als jij, maar dat kun je niet checken.","Ze vinden precies dezelfde dingen leuk als jij. Bedriegers doen je soms na, zodat het lijkt alsof jullie perfect bij elkaar passen."],
+  pointsTitle:"Let op",
+  rule:"Vrienden die je alleen online kent, zijn vreemden. Je echte gegevens zijn voor je echte vrienden.",
+  power:[["Profielcheck","Is het account gloednieuw? Weinig berichten? Alleen foto's van andere mensen? Wees dan extra voorzichtig."],["Alleen echte vrienden","Accepteer alleen vriendschapsverzoeken van mensen die je in het echt kent."],["Privéprofiel","Vraag een volwassene om je accounts samen op privé te zetten."]],
+  scenarios:[
+   {q:"In een game stuurt een speler die je niet kent een vriendschapsverzoek.", chat:[{who:"Sky_Gamer_11",t:"hoiii jij bent echt goed in dit spel!! vrienden? ik ben ook 11"}], choices:[
+     {t:"Ik ken diegene niet in het echt, dus ik weiger", best:true, fb:"Goede keuze. Je kunt in het spel best aardig doen zonder vreemden toe te voegen aan je vriendenlijst."},
+     {t:"Accepteren, diegene is 11 net als ik", fb:"Ze ZEGGEN dat ze 11 zijn. Iedereen kan een getal typen. Jij kunt het niet checken."},
+     {t:"Accepteren, maar om een foto vragen om het te checken", fb:"Foto's kunnen ook nep of gestolen zijn. En als jij om foto's vraagt, kunnen zij straks om die van jou vragen."}]},
+   {q:"Wat mag je wel delen met iemand die je alleen online kent?", choices:[
+     {t:"Je favoriete game", best:true, fb:"Klopt. Hobby's zijn prima. Alles wat laat zien waar je bent of wie je in het echt bent, houd je privé."},
+     {t:"De naam van je school", fb:"Je school vertelt iemand waar ze je elke dag kunnen vinden. Houd die privé."},
+     {t:"Een selfie in je schoolshirt of sporttenue", fb:"Kleding met een logo laat zien op welke school of club je zit. En je gezicht is ook privé."}]}
+  ]},
+
+{ id:"secrets", icon:"\u{1F92B}", art:"megaphone", title:"Geheimen en verrassingen", blurb:"De geheimpjes-alarmbel.",
+  intro:`<p>Een <strong>verrassing</strong> is iets leuks waar iedereen snel achter komt, zoals een verjaardagscadeau. Een <strong>geheim</strong> is iets wat je moet verstoppen, misschien wel voor altijd.</p><p>Verrassingen zijn leuk. Maar vraagt iemand je om iets geheim te houden voor je ouders of verzorgers? Dan gaat er een alarmbel af. Mensen die veilig zijn, willen niet dat je dingen verstopt voor de volwassenen die voor je zorgen.</p>`,
+  points:["\"Niet tegen je ouders zeggen.\"","\"Dit blijft tussen ons.\"","\"Volwassenen snappen ons toch niet.\"","\"Als je het vertelt, krijg je straf.\" (Niet waar!)"],
+  pointsTitle:"Alarmbel-zinnen",
+  rule:"Geen geheimen voor je ouders of verzorgers. Alleen verrassingen. Wil iemand een geheim met je? Vertel het je Veiligheidsteam.",
+  scenarios:[
+   {q:"Je online vriend zegt iets waar je je een beetje ongemakkelijk bij voelt.", chat:[{who:"Sky_Gamer_11",t:"trouwens niet tegen je moeder over mij zeggen ok? die snapt het niet. is ons ding \u{1F609}"}], choices:[
+     {t:"Dat is een alarmbel. Ik stop met chatten en vertel het een volwassene", best:true, fb:"Perfect. Een goede vriend hoef je nooit te verstoppen. Je deed het goed."},
+     {t:"Het geheimhouden, het voelt speciaal om een geheime vriend te hebben", fb:"Je speciaal laten voelen is precies hoe bedriegers mensen aan de haak slaan. Een echte vriend hoef je niet te verstoppen."},
+     {t:"Vragen waarom", fb:"Ze hebben vast een slim antwoord. Je hebt geen reden nodig. Een geheim voor je ouders is al reden genoeg om het te vertellen."}]},
+   {q:"Je nicht plant een verrassingsfeest voor je vader en zegt: 'Niet tegen papa zeggen!' Is dat oké?", choices:[
+     {t:"Ja, dat is een verrassing. Het is leuk en papa weet het snel", best:true, fb:"Klopt! Verrassingen zijn vrolijk en duren maar even. Geheimen waar je een raar gevoel van krijgt, zijn anders."},
+     {t:"Nee, ik moet het meteen tegen papa zeggen", fb:"Dit is een vrolijke verrassing die stopt bij het feest. De alarmbel is voor geheimen die iets verstoppen of naar voelen."},
+     {t:"Ik weet het niet, dus ik houd elk geheim dat ik hoor", fb:"Niet elk geheim is oké. Vraag jezelf: is het leuk, en weet iedereen het snel? Zo niet, vertel het dan een volwassene."}]}
+  ]},
+
+{ id:"tricks", icon:"\u{1FA9D}", art:"fishhook", title:"Herken de stiekeme trucjes", blurb:"Hoe bedriegers je aan de haak proberen te slaan.",
+  intro:`<p>Sommige volwassenen (en soms oudere kinderen) proberen kinderen online te bedriegen. Deskundigen noemen dat <em>grooming</em>. Het werkt zoals vissen: eerst het aas, dan de haak. Als je de trucjes kent, zie je de haak voordat hij je vangt.</p>`,
+  points:["<strong>Het aas:</strong> heel veel complimentjes, cadeaus, gamemunten of skins, \"jij bent zo volwassen voor je leeftijd\".","<strong>De speciale vriend:</strong> \"ik begrijp jou beter dan wie dan ook\".","<strong>Het geheim:</strong> \"vertel niemand over ons\".","<strong>De privékamer:</strong> \"laten we in een andere app praten\" of \"zet je camera aan\".","<strong>De vraag:</strong> vragen om foto's, je gegevens of om af te spreken.","<strong>De val:</strong> zeg je nee, dan worden ze boos of verdrietig, of ze gaan dreigen."],
+  pointsTitle:"De trucjes van bedriegers",
+  rule:"Zie je één trucje? Stop, blokkeer en vertel het je Veiligheidsteam. Je hoeft het niet zeker te weten. Vertellen is altijd goed.",
+  say:["Nee, dank je.","Dat doe ik niet.","Dat mag ik niet.","Mijn ouders kijken op mijn telefoon.","Doei."],
+  scenarios:[
+   {q:"Een speler is al weken superaardig en biedt je nu iets aan.", chat:[{who:"Pro_Helper",t:"jij bent mijn beste vriend hier. ik stuur je gratis 2000 munten! voeg me wel even toe op mijn andere app, daar chat het makkelijker"}], choices:[
+     {t:"Gratis cadeaus plus naar een andere app, dat zijn twee trucjes. Ik zeg nee en vertel het een volwassene", best:true, fb:"Je zag het aas ÉN de privékamer. Dat is echt heldendenken."},
+     {t:"De munten aannemen, maar in deze app blijven", fb:"Cadeaus zijn aas. Je kunt je daardoor later gaan voelen alsof je ze iets terug moet doen."},
+     {t:"Naar de andere app gaan, het is maar chatten", fb:"Bedriegers houden van privé-apps, omdat niemand kan zien of melden wat daar gebeurt."}]},
+   {q:"Je zei nee en nu is diegene boos.", chat:[{who:"Pro_Helper",t:"wauw na alles wat ik voor je deed?? jij bent echt gemeen. als je weggaat zeg ik tegen iedereen dat je liegt"}], choices:[
+     {t:"Blokkeren, een screenshot van de chat maken en het mijn Veiligheidsteam vertellen", best:true, fb:"Ja! Schuldgevoel en dreigen zijn de val. Een echte vriend accepteert een nee. Blokkeren is niet gemeen, het is slim."},
+     {t:"Sorry zeggen en doen wat diegene wil, dan wordt het weer rustig", fb:"Als je toegeeft, vragen ze meestal om meer. Nee zeggen was goed."},
+     {t:"Ruzie maken tot diegene ophoudt", fb:"Door ruzie te maken blijf je met ze praten. Blokkeer en vertel het liever."}]}
+  ]},
+
+{ id:"photos", icon:"\u{1F4F8}", art:"photo", title:"Jouw foto's zijn van jou", blurb:"Foto's blijven bij jou. Door AI is dat extra belangrijk.",
+  intro:`<p>Dit is een van de belangrijkste regels op deze hele site: <strong>stuur nooit foto's van je lichaam naar iemand</strong>. Niet naar een vreemde, niet naar een vriend, en ook niet als diegene er eerst eentje stuurt of zegt dat iedereen het doet.</p><p>Als je een foto hebt verstuurd, krijg je hem nooit meer terug. Hij kan in een paar seconden gekopieerd en gedeeld worden. En tegenwoordig kunnen computers met AI zelfs van een gewone foto een nepfoto maken die echt lijkt. Daarom geldt: hoe minder foto's van jou online, hoe veiliger.</p>`,
+  points:["Gebruik een avatar, een tekening of je huisdier als profielfoto in plaats van je gezicht.","Vraag het eerst voordat je foto's van vrienden plaatst. En vraag anderen om dat bij jou ook te doen.","Zet locatie uit in je camera en apps.","Vraagt iemand om foto's van je lichaam? Dat is altijd een rode vlag, wie het ook is."],
+  pointsStyle:"checks", pointsTitle:"Fotoregels",
+  rule:"Foto's van je lichaam: nooit. Foto's van je gezicht: zo weinig mogelijk, en alleen naar mensen die je in het echt kent.",
+  say:["Nee.","Ik stuur geen foto's.","Waarom vraag je dat?","Ik zeg het tegen mijn moeder."],
+  scenarios:[
+   {q:"Iemand in een chat vraagt om een foto.", chat:[{who:"Jay",t:"je lijkt me leuk, stuur je een foto? alleen je gezicht, niks ergs"}], choices:[
+     {t:"Nee. Ik stuur geen foto's naar mensen die ik alleen online ken", best:true, fb:"Precies. Ook 'alleen je gezicht' kan misbruikt worden, en het is vaak de eerste kleine stap om om meer te vragen."},
+     {t:"Een foto met een grappig filter sturen, dan ben ik het niet echt", fb:"Filters kun je weghalen, en het blijft jij. Het antwoord is gewoon nee."},
+     {t:"Er eentje sturen en hem meteen weer verwijderen", fb:"Als jij hem verwijdert, is hij bij hen niet weg. Ze kunnen in een seconde een screenshot maken."}]},
+   {q:"Waarom kan zelfs een gewone foto nu een risico zijn?", choices:[
+     {t:"Omdat AI er een nepfoto van kan maken die echt lijkt", best:true, fb:"Klopt. Daarom is het belangrijker dan ooit om foto's privé te houden. En als het toch gebeurt, is het NIET jouw schuld en kunnen volwassenen helpen om het te laten verwijderen."},
+     {t:"Dat is helemaal geen risico", fb:"Meestal gebeurt er niets, maar van gewone foto's kunnen nepfoto's gemaakt worden. Ze privé houden is slim."},
+     {t:"Omdat foto's je telefoon kapotmaken", fb:"Haha, nee! Het risico is dat iemand de foto kopieert of verandert."}]}
+  ]},
+
+{ id:"shield", icon:"\u{1F511}", art:"shield", title:"Je gegevensschild", blurb:"Wachtwoorden, locatie en privégegevens.",
+  intro:`<p>Sommige gegevens zijn als een sleutel tot je echte leven: je volledige naam, adres, school, telefoonnummer, waar je nu bent en je wachtwoorden. Houd die achter je schild.</p>`,
+  points:["Maak een sterk wachtwoord van 3 of 4 willekeurige woorden, zoals <em>paars-taco-raket-maan</em>. Lang is beter dan ingewikkeld.","Deel je wachtwoorden nooit met vrienden. Alleen met een ouder of verzorger.","Zet het delen van je locatie uit in apps en games, behalve als je gezin het samen gebruikt.","Plaats geen foto's waarop je huisnummer, straatnaambord of school te zien is.","Log uit op computers die je met anderen deelt."],
+  pointsStyle:"checks", pointsTitle:"Schild-checklist",
+  rule:"Privé blijft privé. Je wachtwoorden deel je alleen met je ouder of verzorger.",
+  power:[["Gek-wachtwoordtrucje","Kies 4 willekeurige woorden en bedenk er een gek plaatje bij. Jij onthoudt het, niemand kan het raden."],["Locatiecheck","Open samen met een volwassene je instellingen en kijk welke apps weten waar je bent."],["Inloggen in twee stappen","Vraag een volwassene om inloggen in twee stappen aan te zetten. Dan kan iemand met alleen je wachtwoord niet in je account."]],
+  scenarios:[
+   {q:"Je beste vriend vraagt om het wachtwoord van je game, zodat diegene je kan helpen een level hoger te komen.", choices:[
+     {t:"Vriendelijk nee zeggen. Wachtwoorden zijn alleen voor mij en mijn ouders", best:true, fb:"Klopt. Ook goede vrienden kunnen ruzie krijgen, fouten maken of bedrogen worden. Houd je wachtwoord voor jezelf."},
+     {t:"Delen, het is mijn beste vriend", fb:"Vriendschappen veranderen. Iemand met je wachtwoord kan je buitensluiten of doen alsof hij jou is."},
+     {t:"Delen en het morgen veranderen", fb:"Er kan veel gebeuren in één dag. Houd het gewoon privé."}]},
+   {q:"Welk wachtwoord is het sterkst?", choices:[
+     {t:"schildpad-banaan-wolk-trommel", best:true, fb:"Ja! Lang en willekeurig. Makkelijk voor jou om te onthouden, moeilijk voor anderen om te raden."},
+     {t:"Max2015", fb:"Een naam met een jaartal is een van de eerste dingen die mensen proberen."},
+     {t:"wachtwoord123", fb:"Dit is een van de meest gebruikte wachtwoorden. Het is in een paar seconden geraden."}]}
+  ]},
+
+{ id:"mean", icon:"\u{1F494}", art:"megaphone", title:"Als mensen gemeen doen", blurb:"Online pesten en hoe je een opkomer wordt.",
+  intro:`<p>Soms zeggen mensen online kwetsende dingen, sluiten ze iemand expres buiten, delen ze gênante foto's of verspreiden ze leugens. Dat heet cyberpesten. Het is nooit oké, en het is nooit jouw schuld als het jou overkomt.</p>`,
+  points:["<strong>Reageer niet.</strong> Pesters willen een reactie.","<strong>Maak een screenshot.</strong> Bewaar bewijs van de gemene berichten.","<strong>Blokkeer en meld</strong> het account in de app.","<strong>Vertel het</strong> aan iemand uit je Veiligheidsteam."],
+  pointsStyle:"checks", pointsTitle:"Als het jou overkomt",
+  extra:`<h3>Kom op voor een ander, kijk niet weg</h3><p>Zie je dat iemand gepest wordt? Je kunt helpen zonder ruzie te maken: like of deel de gemene dingen niet, stuur diegene een lief berichtje ("dat was niet oké, gaat het met je?"), meld het en vertel het een volwassene.</p>`,
+  rule:"Niet reageren, bewijs bewaren, blokkeren, melden, vertellen. En wees aardig: achter elk scherm zit een echt mens.",
+  scenarios:[
+   {q:"In de groepsapp van je klas plaatst iemand een gemene bewerkte foto van een klasgenoot. Anderen sturen lach-emoji's.", choices:[
+     {t:"Niet reageren, het melden, de klasgenoot iets aardigs sturen en het een volwassene vertellen", best:true, fb:"Zo kom je op voor een ander. Kleine aardige dingen maken een groot verschil voor iemand die gepest wordt."},
+     {t:"Een lach-emoji sturen zodat ik erbij hoor", fb:"Meedoen, ook met een emoji, maakt het erger voor degene die gekwetst wordt."},
+     {t:"Het doorsturen naar mijn vrienden om te laten zien hoe gemeen het is", fb:"Door het door te sturen, verspreid je het verder, ook als je het goed bedoelt. Meld het liever."}]},
+   {q:"Iemand blijft je nare berichten sturen. Wat is de eerste slimme zet?", choices:[
+     {t:"Screenshots maken, dan blokkeren en het een volwassene vertellen", best:true, fb:"Ja. Met bewijs kunnen volwassenen en de app iets doen. Blokkeren geeft je rust."},
+     {t:"Iets nog gemeners terugsturen", fb:"Dan krijgen ze de reactie die ze willen, en misschien kom jij dan ook in de problemen."},
+     {t:"Mijn account voor altijd verwijderen", fb:"Je hoeft niet te verdwijnen door het slechte gedrag van iemand anders. Eerst blokkeren, melden en vertellen."}]}
+  ]},
+
+{ id:"scams", icon:"\u{1F381}", art:"fishhook", title:"Te mooi om waar te zijn", blurb:"Gratis munten, prijzen en neplinks.",
+  intro:`<p>"GRATIS munten!", "Je hebt een telefoon gewonnen!", "Klik hier voor gratis skins!" Dit is meestal oplichting. Oplichters willen je wachtwoord, het geld van je ouders, of slechte software op je apparaat zetten.</p>`,
+  points:["Generators voor gratis gamegeld. Die bestaan niet.","\"Je hebt gewonnen!\" voor een wedstrijd waar je nooit aan meedeed.","Berichten die je opjagen: \"nog maar 5 minuten!\"","Links waarbij je moet inloggen.","Iemand die wil dat je de bankpas van je ouders gebruikt."],
+  pointsTitle:"Oplichting-alarmbellen",
+  rule:"Klinkt het te mooi om waar te zijn? Dan is het dat ook. Niet klikken, niet inloggen, vraag het een volwassene.",
+  power:[["Neem de lange weg","Log nooit in via een link in een bericht. Open zelf de echte app."],["Eerst vragen","Koop nooit iets en typ nooit kaartnummers in zonder een volwassene."],["Melden","Gebruik de meldknop bij oplichtberichten, dan bereiken ze minder kinderen."]],
+  scenarios:[
+   {q:"Je krijgt een bericht in je game:", chat:[{who:"FreeCoinsOfficial",t:"\u{1F389} GEFELICITEERD! Je hebt 10.000 gratis munten gewonnen! Log binnen 10 min hier in om ze te claimen: free-coins-now.xyz"}], choices:[
+     {t:"Het is oplichting. Ik klik niet en ik meld het", best:true, fb:"Goed gezien. Echte games geven nooit zulke prijzen, en de link zou je wachtwoord stelen."},
+     {t:"Snel klikken voordat de tijd op is", fb:"De tijdslimiet is een trucje om je op te jagen. Als je haast hebt, denk je niet goed na."},
+     {t:"Klikken, maar mijn wachtwoord niet intypen", fb:"Alleen al klikken kan een risico zijn. Klik helemaal niet."}]}
+  ]},
+
+{ id:"wrong", icon:"\u{1F4AA}", art:"pip", title:"Het is nooit jouw schuld", blurb:"Wat je doet als het al misging.",
+  intro:`<p>Misschien heeft iemand je bedrogen. Misschien heb je een foto gestuurd en ben je nu bang. Misschien bedreigt iemand je. Luister goed: <strong>je krijgt geen straf, en het is niet jouw schuld.</strong> Degene die jou bedroog, heeft het fout gedaan.</p><p>Bedriegers zeggen vaak "als je het vertelt, krijg je straf" of "dan deel ik het". Dat is een leugen om je stil te houden. Vertellen is de uitweg.</p>`,
+  points:["<strong>Stop</strong> met reageren. Stuur niets meer, ook niet als ze dreigen.","<strong>Bewaar bewijs</strong>: maak een screenshot van de chat en hun gebruikersnaam. (Bewaar geen foto's van lichamen en maak er geen screenshots van.)","<strong>Blokkeer en meld</strong> het account.","<strong>Vertel het</strong> meteen aan je Veiligheidsteam. Zij kunnen helpen om foto's te laten verwijderen."],
+  pointsStyle:"checks", pointsTitle:"Het reddingsplan",
+  rule:"Stop. Bewaar bewijs. Blokkeer. Vertel. Je bent dapper als je om hulp vraagt.",
+  extra:`<div class="box">Is er een foto van jou gedeeld? Er zijn gratis hulpmiddelen om hem van internet te laten halen. Een volwassene kan je helpen met <a href="https://takeitdown.ncmec.org" rel="noopener noreferrer">Take It Down</a> of de <a href="https://hulplijn.offlimits.nl" rel="noopener noreferrer">hulplijn van Offlimits</a>. Meer op de <a href="help.html">hulppagina</a>.</div>`,
+  scenarios:[
+   {q:"Iemand zegt dat hij een foto van jou gaat delen, behalve als je er meer stuurt.", choices:[
+     {t:"Stoppen met reageren en het meteen een volwassene die ik vertrouw vertellen", best:true, fb:"Ja. Meer sturen laat het nooit stoppen. Volwassenen en hulplijnen weten hoe ze dit aanpakken. Je staat er niet alleen voor."},
+     {t:"Meer sturen, dan laat diegene me met rust", fb:"Dan laten ze je niet met rust. Ze vragen om meer. Stop en vertel het."},
+     {t:"Het geheimhouden, want anders krijg ik straf", fb:"Je krijgt GEEN straf. Die angst is precies wat de bedrieger gebruikt. Vertel het vandaag nog aan iemand."}]},
+   {q:"Wiens schuld is het als iemand een kind online bedriegt?", choices:[
+     {t:"Van degene die het kind bedroog", best:true, fb:"Altijd. Nooit van het kind. Ook niet als het kind een fout maakte of een regel brak."},
+     {t:"Van het kind, omdat het met diegene praatte", fb:"Nee hoor. Bedriegers zijn goed in bedriegen. Het is 100% hun schuld."},
+     {t:"Van niemand", fb:"Het is de schuld van de bedrieger. Daarom nemen volwassenen en de politie het serieus."}]}
+  ]}
+]};
+</script>
+<!--QUEST-->
